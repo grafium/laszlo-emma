@@ -1,0 +1,306 @@
+---
+import Icon from './Icon.astro';
+import { contact, testimonials } from '../data/site';
+---
+
+<section class="section section-tint" aria-labelledby="t-title">
+  <div class="container t-head">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">Ügyfeleim mondták</p>
+      <h2 id="t-title" class="h2">A bizalom, amit minden nap kiérdemlek</h2>
+    </div>
+    <div class="rating" data-reveal style="--i:1">
+      <span class="rating-score tabular"><span data-count="9.3" data-decimals="1">9.3</span><small> / 10</small></span>
+      <span class="rating-label">átlagos értékelés<br />az Otthon Centrumnál</span>
+    </div>
+  </div>
+
+  <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Ügyfélértékelések">
+    <div class="carousel-viewport" data-carousel-viewport tabindex="0">
+      <div class="carousel-track" data-carousel-track>
+        {
+          testimonials.map((t, i) => (
+            <div class="t-slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} / ${testimonials.length}`}>
+              <figure class="t-card">
+                <span class="t-score">
+                  <Icon name="star" size={16} />
+                  <span class="tabular">{t.score}</span>
+                </span>
+                <blockquote>„{t.text}”</blockquote>
+                <figcaption>
+                  <span class="t-avatar" aria-hidden="true">{t.initial}</span>
+                  <span>
+                    <strong>{t.name}</strong>
+                    <span>{t.role}</span>
+                  </span>
+                </figcaption>
+              </figure>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="container carousel-foot">
+      <div class="carousel-controls">
+        <span class="carousel-progress" aria-hidden="true"><span data-carousel-bar></span></span>
+        <button class="round-btn" type="button" data-carousel-prev aria-label="Előző értékelés">
+          <Icon name="chevron-left" size={20} />
+        </button>
+        <button class="round-btn" type="button" data-carousel-next aria-label="Következő értékelés">
+          <Icon name="chevron-right" size={20} />
+        </button>
+      </div>
+      <div class="t-source">
+        <p>
+          Valós ügyfélértékelések László Emma{' '}
+          <a href={contact.ocProfile} target="_blank" rel="noopener">Otthon Centrum profiljáról</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .t-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  }
+  .t-head .section-head {
+    margin-bottom: 0;
+  }
+  .rating {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .rating-score {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--wine);
+  }
+  .rating-score small {
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+    color: var(--text-3);
+  }
+  .rating-label {
+    color: var(--text-2);
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+
+  .carousel-viewport {
+    overflow: hidden;
+    touch-action: pan-y;
+    cursor: grab;
+    border-radius: 0;
+    outline-offset: -3px;
+  }
+  .carousel.is-dragging .carousel-viewport {
+    cursor: grabbing;
+  }
+  .carousel.is-dragging .carousel-track {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .carousel-track {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    gap: 1rem;
+    margin: 0;
+    padding-block: 0.5rem 2rem;
+    padding-inline: max(var(--gutter), calc((100% - var(--max)) / 2));
+  }
+  .t-slide {
+    flex: none;
+    display: flex;
+    width: min(82vw, 23rem);
+  }
+  .t-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.75rem;
+    border-radius: var(--r-l);
+    background: #fff;
+    box-shadow: var(--shadow-1);
+  }
+  .t-score {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    align-self: flex-start;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: var(--blush);
+    color: var(--text-2);
+    font-weight: 700;
+    font-size: 0.875rem;
+  }
+  .t-score :global(svg) {
+    flex: none;
+    fill: currentColor;
+    color: var(--wine);
+  }
+  blockquote {
+    flex: 1;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    letter-spacing: -0.008em;
+    color: var(--text);
+    text-wrap: pretty;
+  }
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    line-height: 1.25;
+  }
+  figcaption strong {
+    display: block;
+    font-weight: 650;
+  }
+  figcaption span span {
+    font-size: 0.875rem;
+    color: var(--text-3);
+  }
+  /* Phones: the next card shows at the edge, so the row reads as swipeable. A slightly denser
+     card keeps a whole review on one screen (iPhone 16e with Safari's toolbar). */
+  @media (max-width: 39.99rem) {
+    .carousel-track {
+      padding-block-end: 1.25rem;
+    }
+    .t-slide {
+      width: min(80vw, 23rem);
+    }
+    .t-card {
+      gap: 1rem;
+      padding: 1.4rem;
+    }
+    blockquote {
+      font-size: 1rem;
+    }
+    figcaption {
+      padding-top: 1rem;
+    }
+  }
+  .t-avatar {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--wine);
+    color: var(--blush);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.1rem;
+    flex: none;
+  }
+
+  /* Phones: the arrows sit right under the cards, where the thumb is; the source goes below them.
+     Wider: the source on the left, the arrows on the right. */
+  .carousel-foot {
+    display: grid;
+    grid-template-areas: 'controls' 'source';
+    gap: 1.25rem 2rem;
+  }
+  .carousel-controls {
+    grid-area: controls;
+  }
+  .t-source {
+    grid-area: source;
+  }
+  @media (min-width: 40rem) {
+    .carousel-foot {
+      grid-template-columns: 1fr auto;
+      grid-template-areas: 'source controls';
+      align-items: center;
+    }
+  }
+  .t-source {
+    font-size: 0.875rem;
+    color: var(--text-3);
+    max-width: 34rem;
+  }
+  .t-source p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+  .t-source a {
+    color: var(--wine);
+    font-weight: 600;
+  }
+  .carousel-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .carousel-progress {
+    width: 6rem;
+    height: 3px;
+    margin-right: 0.75rem;
+    border-radius: 999px;
+    background: var(--line);
+    overflow: hidden;
+  }
+  .carousel-progress span {
+    display: block;
+    height: 100%;
+    background: var(--wine);
+    border-radius: inherit;
+    transform-origin: left;
+    transform: scaleX(0.12);
+  }
+  .round-btn {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: rgb(153 57 85 / 0.09);
+    color: var(--wine);
+    touch-action: manipulation;
+    transition:
+      transform var(--spring-dur) var(--spring),
+      opacity 200ms ease,
+      background-color 150ms ease;
+  }
+  @media (hover: hover) {
+    .round-btn:hover {
+      background: rgb(153 57 85 / 0.15);
+    }
+  }
+  .round-btn:active {
+    transform: scale(0.92);
+    transition-duration: var(--press);
+  }
+  /* Arrows and progress strip only on computers: on touch screens and phone-width views the row
+     is swiped, and the next card showing at the edge says so. */
+  @media (hover: none), (max-width: 39.99rem) {
+    .carousel-foot {
+      grid-template-columns: 1fr;
+      grid-template-areas: 'source';
+    }
+    .carousel-controls {
+      display: none;
+    }
+  }
+  .round-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+    transform: none;
+  }
+</style>

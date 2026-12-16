@@ -1,0 +1,287 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Visual from '../components/Visual.astro';
+import { contact } from '../data/site';
+import parliamentTall from '../assets/photos/parliament-tall.jpg';
+import modernGreen from '../assets/photos/modern-green.jpg';
+import courtyard from '../assets/photos/courtyard-gang.jpg';
+import modernWhite from '../assets/photos/modern-white.jpg';
+import fromBuda from '../assets/photos/parliament-from-buda.jpg';
+
+const areas = [
+  {
+    title: 'Vizafogó',
+    text: 'A Duna-part és a modern lakóparkok találkozása: keresett, értékálló környék fiatal családoknak és befektetőknek egyaránt.',
+  },
+  {
+    title: 'Angyalföld',
+    text: 'Megújuló, dinamikusan fejlődő városrész, ahol a jó ár-érték arány és a kiváló közlekedés kéz a kézben jár.',
+  },
+  {
+    title: 'Újlipótváros',
+    text: 'Polgári hangulat, nyüzsgő kávézók, a Margitsziget közelsége. Klasszikus budapesti otthonok, stabil kereslettel.',
+  },
+  {
+    title: 'XIII. kerület egésze',
+    text: 'A kerület minden szegletét ismerem: az árak, a házak, az utcák és a vevői igények finom különbségeit is.',
+  },
+  {
+    title: 'Budapest további kerületei',
+    text: 'Az Otthon Centrum hálózatának köszönhetően a főváros más kerületeiben, például Erzsébetvárosban is magabiztosan képviselem ügyfeleimet.',
+  },
+];
+
+const types = [
+  {
+    focus: '50% 38%',
+    image: courtyard,
+    alt: 'Gangos belső udvar egy budapesti bérházban',
+    title: 'Használt lakások',
+    text: 'Fő profilom: a jól bevált otthonok kiemelése, értékük maximalizálása és gyors értékesítése.',
+  },
+  {
+    focus: '50% 50%',
+    image: modernWhite,
+    alt: 'Modern, világos homlokzatú épület szabályos ablaksorokkal Budapesten',
+    title: 'Újszerű ingatlanok',
+    text: 'Modern lakóparki lakások, amelyeknél a minőség, az elhelyezkedés és az életstílus a fő érv.',
+  },
+  {
+    focus: '50% 50%',
+    image: fromBuda,
+    alt: 'Panoráma a budai oldalról a Dunára és az Országházra',
+    title: 'Duna-parti & panorámás lakások',
+    text: 'Kilátás, fény, sétány: az élményt is eladom, nem csak a négyzetmétert.',
+  },
+] as const;
+
+const strengths = [
+  {
+    icon: 'social',
+    title: 'Közösségi média marketing',
+    text: 'Minden csatornán jelen vagyok, és ott mozgatom meg az ingatlanokat, ahol a vevők a mindennapjaikat töltik.',
+  },
+  {
+    icon: 'chart',
+    title: 'Piaci összehasonlító elemzés',
+    text: 'Valós tranzakciós adatokra épülő, reális és mégis ambiciózus árazás.',
+  },
+  {
+    icon: 'doc',
+    title: 'Energetikai tanúsítvány előkészítése',
+    text: 'Az eladáshoz kötelező dokumentumok gördülékeny előkészítése, hogy semmi ne lassítsa a folyamatot.',
+  },
+  {
+    icon: 'compass',
+    title: 'Ingyenes konzultáció & stratégia',
+    text: 'Személyre szabott értékesítési terv már az első találkozón, kötelezettség nélkül.',
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Szakterületek | László Emma, otthonszakértő"
+  share="A XIII. kerület és a Marina Part használt és újszerű otthonai."
+  description="László Emma szakterületei: Marina Part, Vizafogó, Angyalföld, Újlipótváros és a XIII. kerület használt és újszerű ingatlanai. Közösségi média marketing és piaci elemzés."
+>
+  <PageHero
+    eyebrow="Szakterületek"
+    lead="A XIII. kerület és a Marina Part használt és újszerű ingatlanaira specializálódtam. Ez a fókusz teszi lehetővé, hogy pontosan árazzak, célzottan hirdessek és gyorsan találjam meg a megfelelő vevőt."
+  >
+    <Fragment slot="title">Ahol a helyismeret <span class="serif">valódi előny</span></Fragment>
+    <span class="chip"><Icon name="pin" size={16} />Marina Part · fő fókusz, itt is élek</span>
+    <Visual
+      slot="aside"
+      ratio="4 / 5"
+      image={parliamentTall}
+      focus="50% 50%"
+      sizes="(min-width: 60rem) 31rem, 92vw"
+      label="Kilátás a budai oldalról a Dunára, az Országházra és a pesti háztetőkre"
+      eager
+    />
+  </PageHero>
+
+  <!-- ============ Marina Part ============ -->
+  <section class="section" aria-labelledby="marina-title">
+    <div class="container split">
+      <div data-reveal>
+        <Visual
+          ratio="4 / 3"
+          image={modernGreen}
+          focus="50% 60%"
+          label="Modern, üvegfalú épület parkosított kerttel Budapesten"
+        />
+      </div>
+      <div class="stack" data-reveal style="--i:1">
+        <p class="eyebrow"><span class="tabular">01</span> · Fő fókusz</p>
+        <h2 id="marina-title" class="h2">Marina Part</h2>
+        <p class="body">
+          A Duna-parti Marina Part Budapest egyik legkeresettebb modern lakókörnyezete. Itt élek, a Marina Part
+          közösségének tagja vagyok, így az épületek, a lakások, a közös terek és az itteni vevők elvárásainak ismerete
+          számomra mindennapi tapasztalat.
+        </p>
+        <ul class="check-list">
+          <li>Személyes helyismeret és élő kapcsolat a lakóközösséggel</li>
+          <li>Pontos, épületre és szintre szabott árazás</li>
+          <li>A Duna-parti életérzés tudatos bemutatása a vevőknek</li>
+          <li>Az Otthon Centrum Marina parti irodája karnyújtásnyira</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Területek ============ -->
+  <section class="section section-tint" aria-labelledby="areas-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Területek</p>
+        <h2 id="areas-title" class="h2">A XIII. kerület minden szeglete</h2>
+        <p class="lead">
+          A szűk fókusz mélységet ad: ismerem az árakat, a házakat és azokat a finom különbségeket, amelyek egy jó és
+          egy kiváló eladás között döntenek.
+        </p>
+      </div>
+      <ol class="areas" role="list">
+        {
+          areas.map((a, i) => (
+            <li class="card area" data-reveal style={`--i:${i % 3}`}>
+              <span class="area-num tabular">{String(i + 2).padStart(2, '0')}</span>
+              <h3 class="h3">{a.title}</h3>
+              <p class="body">{a.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ Ingatlantípusok ============ -->
+  <section class="section" aria-labelledby="types-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Ingatlantípusok</p>
+        <h2 id="types-title" class="h2">Használt és újszerű otthonok a legjobb formájukban</h2>
+      </div>
+      <ul class="types" role="list">
+        {
+          types.map((t, i) => (
+            <li class="type" data-reveal style={`--i:${i}`}>
+              <Visual
+                ratio="4 / 3"
+                image={t.image}
+                focus={t.focus}
+                label={t.alt}
+                sizes="(min-width: 60rem) 25rem, 92vw"
+              />
+              <h3 class="h3">{t.title}</h3>
+              <p class="body">{t.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ Erősségek ============ -->
+  <section class="section section-deep" aria-labelledby="str-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Szakmai erősségek</p>
+        <h2 id="str-title" class="h2">Amivel többet hozok ki az ingatlanából</h2>
+        <p class="lead">
+          A helyismeret mellett ezek az eszközök biztosítják, hogy ingatlana a lehető legtöbb potenciális vevőhöz
+          eljusson, a lehető legjobb színben.
+        </p>
+      </div>
+      <ul class="strengths" role="list">
+        {
+          strengths.map((s, i) => (
+            <li class="card strength" data-reveal style={`--i:${i}`}>
+              <span class="strength-icon" data-pop>
+                <Icon name={s.icon} />
+              </span>
+              <h3 class="h3">{s.title}</h3>
+              <p class="body">{s.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="str-cta" data-reveal>
+        <a class="btn" href={contact.phoneHref}><Icon name="phone" />Kérjen ingyenes konzultációt</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .stack > .check-list {
+    margin-top: 1.75rem;
+  }
+  .areas {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 40rem) {
+    .areas {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 64rem) {
+    .areas {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .area > * + * {
+    margin-top: 0.6rem;
+  }
+  .area-num {
+    display: block;
+    margin-bottom: 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--wine);
+  }
+  .types {
+    display: grid;
+    gap: 2.5rem 1.5rem;
+  }
+  @media (min-width: 52rem) {
+    .types {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .type > :global(.v) {
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow-1);
+  }
+  .type > * + * {
+    margin-top: 0.5rem;
+  }
+  .strengths {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 44rem) {
+    .strengths {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .strength > * + * {
+    margin-top: 0.6rem;
+  }
+  .strength-icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 1.25rem;
+    border-radius: 1rem;
+    background: rgb(252 228 216 / 0.12);
+    color: var(--blush);
+  }
+  .str-cta {
+    margin-top: 3rem;
+  }
+</style>

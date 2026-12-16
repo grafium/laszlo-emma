@@ -1,0 +1,519 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Visual from '../components/Visual.astro';
+import { contact } from '../data/site';
+import danubePanorama from '../assets/photos/danube-panorama-tall.jpg';
+
+const topics = ['Eladnék', 'Vásárolnék', 'Értékbecslés', 'Egyéb'];
+---
+
+<BaseLayout
+  title="Kapcsolat | László Emma, otthonszakértő"
+  share="Hívjon: +36 70 454 1389. Az első konzultáció díjmentes."
+  description="Lépjen kapcsolatba László Emmával: +36 70 454 1389, Laszlo.Emma@oc.hu. Otthon Centrum Marina parti iroda, 1138 Budapest, Úszódaru utca 3. Ingyenes konzultáció."
+  cta={false}
+>
+  <PageHero
+    eyebrow="Kapcsolat"
+    lead="Hívjon, írjon, vagy látogasson meg a Marina parti irodában. Az első konzultáció díjmentes, és már az első beszélgetés után tisztábban fogja látni a lehetőségeit."
+  >
+    <Fragment slot="title">Beszéljünk az <span class="serif">otthonáról</span></Fragment>
+    <div class="btn-row">
+      <a class="btn" href={contact.phoneHref}><Icon name="phone" /><span class="tabular">{contact.phone}</span></a>
+      <a class="btn btn-secondary" href="#uzenet">Üzenetet írok</a>
+    </div>
+    <p class="free-note"><Icon name="sparkle" size={16} />Díjmentes első konzultáció és értékesítési stratégia</p>
+    <Visual
+      slot="aside"
+      ratio="4 / 5"
+      image={danubePanorama}
+      focus="50% 50%"
+      sizes="(min-width: 60rem) 31rem, 92vw"
+      label="Budapest felülről: a Duna, a Lánchíd és az Országház"
+      eager
+    />
+  </PageHero>
+
+  <!-- ============ Channels ============ -->
+  <section class="channels-section" aria-label="Elérhetőségek">
+    <div class="container">
+      <ul class="channels" role="list">
+        <li data-reveal>
+          <a class="channel" href={contact.phoneHref}>
+            <span class="ch-icon" data-pop><Icon name="phone" /></span>
+            <span class="ch-label">Telefon</span>
+            <strong class="tabular">{contact.phone}</strong>
+            <span class="ch-action">Hívás indítása</span>
+          </a>
+        </li>
+        <li data-reveal style="--i:1">
+          <a class="channel" href={contact.emailHref}>
+            <span class="ch-icon" data-pop><Icon name="mail" /></span>
+            <span class="ch-label">E-mail</span>
+            <strong>{contact.email}</strong>
+            <span class="ch-action">Levél írása</span>
+          </a>
+        </li>
+        <li data-reveal style="--i:2">
+          <a class="channel" href={contact.facebookHref} target="_blank" rel="noopener">
+            <span class="ch-icon" data-pop><Icon name="facebook" /></span>
+            <span class="ch-label">Facebook</span>
+            <strong>{contact.facebook}</strong>
+            <span class="ch-action">Megnyitás a Facebookon</span>
+          </a>
+        </li>
+        <li data-reveal style="--i:3">
+          <a class="channel" href={contact.instagramHref} target="_blank" rel="noopener">
+            <span class="ch-icon" data-pop><Icon name="instagram" /></span>
+            <span class="ch-label">Instagram</span>
+            <strong>{contact.instagram}</strong>
+            <span class="ch-action">Megnyitás az Instagramon</span>
+          </a>
+        </li>
+        <li data-reveal style="--i:4">
+          <a class="channel" href={contact.mapHref} target="_blank" rel="noopener">
+            <span class="ch-icon" data-pop><Icon name="pin" /></span>
+            <span class="ch-label">Iroda</span>
+            <strong>{contact.addressLine1}</strong>
+            <span class="ch-sub">{contact.addressLine2}</span>
+            <span class="ch-action">Útvonaltervezés</span>
+          </a>
+        </li>
+        <li data-reveal style="--i:5">
+          <div class="channel">
+            <span class="ch-icon" data-pop><Icon name="clock" /></span>
+            <span class="ch-label">Nyitvatartás</span>
+            <strong>{contact.hours}</strong>
+            <span class="ch-sub">{contact.office}</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ Form ============ -->
+  <section class="section" id="uzenet" aria-labelledby="form-title">
+    <div class="container form-grid">
+      <div class="stack" data-reveal>
+        <p class="eyebrow">Üzenet</p>
+        <h2 id="form-title" class="h2">Írjon nekem, és <span class="serif">visszahívom</span></h2>
+        <p class="body">
+          Röviden írja le, miben segíthetek. Az üzenet elküldésekor megnyílik a levelezőprogramja a kitöltött adatokkal.
+        </p>
+
+        <div class="meet card">
+          <p class="eyebrow">Személyes találkozó</p>
+          <h3 class="h3">{contact.office}</h3>
+          <address>
+            <span>{contact.addressLine1}</span>
+            <span>{contact.addressLine2}</span>
+            <span class="muted">{contact.hours}</span>
+          </address>
+          <a class="link-arrow" href={contact.mapHref} target="_blank" rel="noopener">Útvonaltervezés</a>
+        </div>
+      </div>
+
+      <form class="contact-form card" data-contact-form novalidate data-reveal style="--i:1" data-to={contact.email}>
+        <div class="field">
+          <label for="f-name">Név <span aria-hidden="true">*</span></label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name" />
+          <p class="error" id="e-name" data-error-for="name">Kérjük, adja meg a nevét.</p>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="f-phone">Telefonszám <span aria-hidden="true">*</span></label>
+            <input
+              id="f-phone"
+              name="phone"
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel"
+              required
+              aria-describedby="e-phone"
+            />
+            <p class="error" id="e-phone" data-error-for="phone">Kérjük, adjon meg egy telefonszámot.</p>
+          </div>
+          <div class="field">
+            <label for="f-email">E-mail cím</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="e-email" />
+            <p class="error" id="e-email" data-error-for="email">Ez nem tűnik érvényes e-mail címnek.</p>
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend>Miben segíthetek?</legend>
+          <div class="segmented">
+            {
+              topics.map((t, i) => (
+                <label>
+                  <input type="radio" name="topic" value={t} checked={i === 0} />
+                  <span>{t}</span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="f-msg">Üzenet <span class="hint">(pl. az ingatlan címe, mérete, elképzelései)</span></label>
+          <textarea id="f-msg" name="message" rows="5"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="consent">
+            <input type="checkbox" name="consent" required aria-describedby="e-consent" />
+            <span>Hozzájárulok, hogy adataimat a kapcsolatfelvétel céljából kezeljék. <span aria-hidden="true">*</span></span>
+          </label>
+          <p class="error" id="e-consent" data-error-for="consent">
+            A kapcsolatfelvételhez szükséges a hozzájárulás.
+          </p>
+        </div>
+
+        <button class="btn submit" type="submit"><Icon name="mail" />Üzenet küldése</button>
+        <p class="status" role="status" aria-live="polite" data-status></p>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) {
+    const fields = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="name"], input[name="phone"], input[name="email"], input[name="consent"]'));
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+
+    const check = (input: HTMLInputElement) => {
+      const value = input.type === 'checkbox' ? input.checked : input.value.trim();
+      let ok = input.validity.valid;
+      if (input.required && !value) ok = false;
+      if (input.name === 'phone' && input.value.replace(/\D/g, '').length < 6) ok = false;
+      if (input.name === 'email' && input.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim())) ok = false;
+      input.setAttribute('aria-invalid', String(!ok));
+      input.closest('.field')?.classList.toggle('has-error', !ok);
+      return ok;
+    };
+
+    // Validate inline: after the person leaves a field, then live while they fix it.
+    fields.forEach((input) => {
+      input.addEventListener('blur', () => {
+        if (input.type !== 'checkbox' && !input.value) return;
+        input.dataset.touched = 'true';
+        check(input);
+      });
+      input.addEventListener(input.type === 'checkbox' ? 'change' : 'input', () => {
+        if (input.dataset.touched) check(input);
+      });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let firstBad: HTMLInputElement | null = null;
+      for (const input of fields) {
+        input.dataset.touched = 'true';
+        if (!check(input) && !firstBad) firstBad = input;
+      }
+      if (firstBad) {
+        firstBad.focus();
+        return;
+      }
+      const data = new FormData(form);
+      const topic = String(data.get('topic') ?? '');
+      const lines = [
+        `Név: ${data.get('name')}`,
+        `Telefonszám: ${data.get('phone')}`,
+        data.get('email') ? `E-mail cím: ${data.get('email')}` : '',
+        `Miben segíthetek? ${topic}`,
+        '',
+        String(data.get('message') ?? ''),
+      ].filter((l, i) => l !== '' || i === 4);
+      const subject = `Üzenet a weboldalról – ${topic}`;
+      const href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+      window.location.href = href;
+      status.textContent = 'Megnyitottuk a levelezőprogramját a kitöltött adatokkal.';
+    });
+  }
+</script>
+
+<style>
+  .free-note {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    color: var(--wine);
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+  .channels-section {
+    padding-top: clamp(1rem, 3vw, 2rem);
+  }
+  .channels {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 40rem) {
+    .channels {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 64rem) {
+    /* Six channels: three by two on wide screens, two by three on tablets. */
+    .channels {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .channels li {
+    display: flex;
+  }
+  .channel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1.5rem;
+    border-radius: var(--r-l);
+    background: #fff;
+    box-shadow: var(--shadow-1);
+    line-height: 1.35;
+    transition:
+      transform var(--spring-dur) var(--spring),
+      box-shadow 300ms ease;
+  }
+  @media (hover: hover) {
+    /* Contact cards are links: they rise a little toward the pointer. */
+    a.channel:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-2);
+    }
+  }
+  a.channel:active {
+    transform: scale(0.98);
+    transition-duration: var(--press);
+  }
+  .ch-icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: 1rem;
+    border-radius: 0.9rem;
+    background: var(--blush);
+    color: var(--wine);
+  }
+  .ch-label {
+    font-size: 0.875rem;
+    color: var(--text-3);
+    font-weight: 500;
+  }
+  .channel strong {
+    font-weight: 650;
+    font-size: 1.0625rem;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+  .ch-sub {
+    color: var(--text-2);
+    font-size: 0.9375rem;
+  }
+  .ch-action {
+    margin-top: auto;
+    padding-top: 1rem;
+    color: var(--wine);
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+
+  .form-grid {
+    display: grid;
+    gap: 3rem;
+    align-items: start;
+  }
+  @media (min-width: 60rem) {
+    .form-grid {
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+  }
+  .meet {
+    margin-top: 2.5rem !important;
+    background: var(--cream);
+    box-shadow: none;
+  }
+  .meet > * + * {
+    margin-top: 0.6rem;
+  }
+  .meet address {
+    display: grid;
+    font-style: normal;
+    color: var(--text-2);
+  }
+  .meet .muted {
+    margin-top: 0.4rem;
+    color: var(--text-3);
+    font-size: 0.9375rem;
+  }
+
+  .contact-form {
+    display: grid;
+    gap: 1.25rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    box-shadow: var(--shadow-2);
+  }
+  .field {
+    display: grid;
+    gap: 0.4rem;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+  }
+  .field-row {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 36rem) {
+    .field-row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  label,
+  legend {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+  legend {
+    margin-bottom: 0.4rem;
+  }
+  label > span[aria-hidden],
+  .consent span[aria-hidden] {
+    color: var(--wine);
+  }
+  .hint {
+    font-weight: 400;
+    color: var(--text-3);
+  }
+  input[type='text'],
+  input[type='tel'],
+  input[type='email'],
+  textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-s);
+    background: var(--paper);
+    font-size: 1rem; /* 16px+ keeps iOS from zooming */
+    line-height: 1.4;
+    transition:
+      border-color 150ms ease,
+      box-shadow 150ms ease,
+      background-color 150ms ease;
+  }
+  textarea {
+    resize: vertical;
+    min-height: 8rem;
+  }
+  input:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--wine);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgb(153 57 85 / 0.14);
+  }
+  .error {
+    display: none;
+    font-size: 0.875rem;
+    color: #b3261e;
+    font-weight: 500;
+  }
+  .has-error .error {
+    display: block;
+  }
+  .has-error input[type='text'],
+  .has-error input[type='tel'],
+  .has-error input[type='email'] {
+    border-color: #b3261e;
+  }
+
+  .segmented {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: 0.9rem;
+    background: rgb(153 57 85 / 0.07);
+  }
+  @media (min-width: 36rem) {
+    .segmented {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .segmented label {
+    position: relative;
+    display: block;
+  }
+  .segmented input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .segmented span {
+    display: grid;
+    place-items: center;
+    min-height: 2.6rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 0.7rem;
+    font-weight: 550;
+    font-size: 0.9375rem;
+    color: var(--text-2);
+    text-align: center;
+    transition:
+      background-color 200ms ease,
+      color 200ms ease,
+      box-shadow 200ms ease,
+      transform var(--spring-dur) var(--spring);
+  }
+  .segmented input:checked + span {
+    background: #fff;
+    color: var(--wine);
+    box-shadow: var(--shadow-1);
+  }
+  .segmented input:active + span {
+    transform: scale(0.96);
+    transition-duration: var(--press);
+  }
+  .segmented input:focus-visible + span {
+    outline: 2px solid var(--wine);
+    outline-offset: 2px;
+  }
+  .consent {
+    display: grid;
+    grid-template-columns: 1.4rem 1fr;
+    gap: 0.75rem;
+    align-items: start;
+    font-weight: 500;
+    color: var(--text-2);
+    cursor: pointer;
+  }
+  .consent input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.1rem;
+    accent-color: var(--wine);
+  }
+  .submit {
+    justify-self: start;
+    min-height: 3.25rem;
+    padding-inline: 1.75rem;
+  }
+  .status:empty {
+    display: none;
+  }
+  .status {
+    color: var(--wine);
+    font-weight: 600;
+  }
+</style>

@@ -1,0 +1,732 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import Visual from '../components/Visual.astro';
+import Stats from '../components/Stats.astro';
+import TestimonialCarousel from '../components/TestimonialCarousel.astro';
+import NetworkSection from '../components/NetworkSection.astro';
+import { contact, heroStats, homeServices, keywords, method } from '../data/site';
+import emma from '../assets/emma.jpg';
+import armchair from '../assets/photos/armchair-plant.jpg';
+import balcony from '../assets/photos/balcony-ivy.jpg';
+import danube from '../assets/photos/danube-chain-bridge.jpg';
+import phone from '../assets/photos/phone-apps.jpg';
+import { siFacebook, siInstagram, siTiktok, siYoutube } from 'simple-icons';
+
+const serviceIcons = ['compass', 'chart', 'camera', 'social', 'filter', 'doc'] as const;
+// Brand marks from Simple Icons (CC0), each in the platform's own colour; our own line icons for the rest.
+const channels = [
+  { name: 'Facebook', brand: siFacebook },
+  { name: 'Instagram', brand: siInstagram },
+  { name: 'TikTok', brand: siTiktok },
+  { name: 'YouTube', brand: siYoutube },
+  { name: 'Ingatlanportálok', icon: 'home' },
+  { name: 'OC hálózat', icon: 'network' },
+] as const;
+
+// Who Emma is, where her office is and when she can be reached, in the form search engines read.
+const [postalCode] = contact.addressLine1.split(' ');
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'RealEstateAgent',
+  '@id': new URL('/#laszlo-emma', Astro.site).href,
+  name: 'László Emma',
+  description:
+    'Az Otthon Centrum otthonszakértője: használt és újszerű ingatlanok értékesítése Budapesten, a XIII. kerületben és a Marina Parton.',
+  url: new URL('/', Astro.site).href,
+  image: new URL('/og-image.jpg', Astro.site).href,
+  logo: new URL('/logo.png', Astro.site).href,
+  telephone: contact.phoneHref.replace('tel:', ''),
+  email: contact.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: contact.addressLine2,
+    postalCode,
+    addressLocality: 'Budapest',
+    addressCountry: 'HU',
+  },
+  areaServed: { '@type': 'City', name: 'Budapest' },
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: '09:00',
+    closes: '18:00',
+  },
+  parentOrganization: { '@type': 'Organization', name: 'Otthon Centrum', url: contact.ocHome },
+  sameAs: [contact.facebookHref, contact.instagramHref, contact.ocProfile],
+  knowsLanguage: 'hu',
+};
+---
+
+<BaseLayout
+  title="László Emma, otthonszakértő | Ingatlaneladás Budapest, Marina Part"
+  shareTitle="László Emma, otthonszakértő"
+  share="Ingatlaneladás Budapesten és a Marina Parton. Díjmentes első konzultáció."
+  description="László Emma, az Otthon Centrum otthonszakértője: használt és újszerű ingatlanok értékesítése Budapesten, a XIII. kerületben és a Marina Parton. 6 év tapasztalat, 2 milliárd Ft+ értékesítés, ingyenes konzultáció."
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(business)} />
+  <!-- ============ Hero ============ -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow" data-enter>László Emma, otthonszakértő</p>
+        <h1 class="display" data-enter style="--i:1">
+          Eladjuk az otthonát <span class="serif">gyorsan, okosan</span> és a legjobb áron.
+        </h1>
+        <p class="lead" data-enter style="--i:2">
+          Hat év tapasztalat, több mint 2 milliárd forintnyi sikeresen értékesített ingatlan és egy ígéret: az első
+          beszélgetéstől a kulcsátadásig személyesen kísérem végig. Precízen, átláthatóan, mindvégig az Ön érdekeit
+          szem előtt tartva.
+        </p>
+        <div class="btn-row" data-enter style="--i:3">
+          <a class="btn" href={contact.phoneHref}><Icon name="phone" />Ingyenes konzultációt kérek</a>
+          <a class="btn btn-secondary" href="/rolam">Ismerjen meg</a>
+        </div>
+        <dl class="hero-stats" data-reveal style="--i:4">
+          {
+            heroStats.map((s) => {
+              const final = s.value.toFixed(s.decimals);
+              return (
+                <div>
+                  <dt>{s.label}</dt>
+                  <dd>
+                    {s.prefix && <span class="unit">{s.prefix}</span>}
+                    <span class="tabular" data-count={s.value} data-decimals={s.decimals} style={`display:inline-block;min-width:${final.length}ch`}>
+                      {final}
+                    </span>
+                    <span class="unit">{s.suffix}</span>
+                  </dd>
+                </div>
+              );
+            })
+          }
+        </dl>
+      </div>
+
+      <div class="hero-visual" data-enter style="--i:2">
+        <Visual
+          ratio="4 / 5"
+          image={emma}
+          focus="54% 50%"
+          sizes="(min-width: 60rem) 28rem, 92vw"
+          label="László Emma, az Otthon Centrum otthonszakértője"
+          eager
+        >
+          <figcaption class="glass-caption">
+            <strong>László Emma</strong>
+            <span>Otthon Centrum, Marina parti iroda</span>
+          </figcaption>
+        </Visual>
+        <!-- The award sits under the photo, so nothing covers the face or hangs off the frame. -->
+        <div class="award-chip">
+          <span class="award-icon"><Icon name="award" size={20} /></span>
+          <span><small>Otthon Centrum</small><strong>Milliomosok díjazott</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Moving band, edge to edge. Purely visual: screen readers get the list below instead,
+         and people who turn animation off see that list as a still grid. -->
+    <div class="marquee-wrap" data-marquee data-reveal style="--i:5">
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          {
+            [0, 1].map(() => (
+              <div class="marquee-group">
+                {[...keywords, ...keywords, ...keywords].map((k) => (
+                  <span class="chip">{k}</span>
+                ))}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <ul class="keyword-row" role="list" data-reveal style="--i:5">
+        {keywords.map((k) => <li class="chip">{k}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ Bemutatkozás ============ -->
+  <section class="section" aria-labelledby="intro-title">
+    <div class="container split">
+      <div class="intro-visual" data-reveal>
+        <Visual
+          ratio="5 / 4"
+          image={armchair}
+          focus="45% 60%"
+          label="Sárga fotel díszpárnával és szobanövény egy világos budapesti belső térben"
+        />
+        <Visual
+          ratio="4 / 3"
+          image={balcony}
+          focus="72% 38%"
+          sizes="(min-width: 60rem) 19rem, 45vw"
+          label="Borostyánnal benőtt, erkélyes bérházhomlokzat Budapesten"
+          class="intro-inset"
+        />
+      </div>
+      <div class="stack" data-reveal style="--i:1">
+        <p class="eyebrow">Bemutatkozás</p>
+        <h2 id="intro-title" class="h2">Nem egyszerűen eladom az ingatlanát. <span class="serif">Megtervezem a sikerét.</span></h2>
+        <p class="body">
+          Az ingatlaneladás nem szerencsejáték. Pontos piaci elemzés, tudatos árazás, figyelemfelkeltő megjelenés és
+          kitartó, személyes jelenlét kell hozzá. Én ezt a négyet hozom, minden egyes megbízásnál.
+        </p>
+        <p class="body">
+          Ügyfeleim leggyakrabban a precizitásomat és a szoros, folyamatos kapcsolattartást emelik ki: gyorsan
+          elérhető vagyok, és minden kérdésre pontos választ kapnak.
+        </p>
+        <ul class="check-list">
+          <li>Díjmentes első konzultáció és személyre szabott értékesítési stratégia</li>
+          <li>Valós piaci adatokon alapuló, összehasonlító értékelés</li>
+          <li>Jelenlét minden közösségi csatornán, ahol a vevők keresnek</li>
+          <li>Az Otthon Centrum országos hálózata és partnerprogramja</li>
+        </ul>
+        <a class="link-arrow" href="/rolam">Bővebben rólam</a>
+      </div>
+    </div>
+  </section>
+
+  <Stats
+    title="Számok, amelyek magukért beszélnek"
+    text="Fiatal korom ellenére hat éve dolgozom az ingatlanszakmában. Az eredményeim mögött tudatos munka, alázat és rengeteg elégedett ügyfél áll."
+  />
+
+  <!-- ============ Szolgáltatások ============ -->
+  <section class="section" aria-labelledby="svc-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Szolgáltatások</p>
+        <h2 id="svc-title" class="h2">Minden, ami egy sikeres eladáshoz kell</h2>
+        <p class="lead">
+          Az első konzultációtól a kulcsátadásig egy kézben tartom a folyamatot, hogy Önnek ne kelljen a részletek
+          miatt aggódnia.
+        </p>
+      </div>
+      <ol class="svc-grid" role="list">
+        {
+          homeServices.map((s, i) => (
+            <li class="card svc-card" data-reveal style={`--i:${i % 3}`}>
+              <div class="svc-top">
+                <span class="svc-icon" data-pop><Icon name={serviceIcons[i]} /></span>
+                <span class="svc-num tabular">{String(i + 1).padStart(2, '0')}</span>
+              </div>
+              <h3 class="h3">{s.title}</h3>
+              <p class="body">{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="center-link" data-reveal>
+        <a class="btn btn-secondary" href="/szolgaltatasok">Összes szolgáltatás</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Marina Part ============ -->
+  <section class="section section-tint" aria-labelledby="marina-title">
+    <div class="container split reverse">
+      <div data-reveal>
+        <Visual
+          ratio="4 / 3"
+          image={danube}
+          label="A Duna Budapesten a Lánchíddal, a háttérben az Országház és a pesti rakpart"
+        />
+      </div>
+      <div class="stack" data-reveal style="--i:1">
+        <p class="eyebrow"><Icon name="pin" size={16} />Fő fókuszom: Marina Part</p>
+        <h2 id="marina-title" class="h2">Itt élek. Itt dolgozom. <span class="serif">Itt vagyok otthon.</span></h2>
+        <p class="body">
+          A Duna-parti Marina Part nemcsak a szakterületem, hanem az otthonom is. Ismerem az épületeit, a parti sétány
+          hangulatát, a lakók igényeit és a vevők elvárásait. A Marina Part közösségének tagjaként olyan helyismerettel
+          és kapcsolati hálóval dolgozom, amely közvetlenül az Ön eladásának sikerét szolgálja.
+        </p>
+        <a class="link-arrow" href="/szakteruletek">Szakterületeim</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ A módszerem ============ -->
+  <section class="section" aria-labelledby="method-title">
+    <div class="container">
+      <div class="section-head center" data-reveal>
+        <p class="eyebrow">A módszerem</p>
+        <h2 id="method-title" class="h2">Átlátható folyamat, kiszámítható eredmény</h2>
+        <p class="lead">
+          Négy jól felépített lépés, amelynek köszönhetően az általam értékesített ingatlanok jellemzően 60 napon belül
+          új gazdára találnak.
+        </p>
+      </div>
+      <ol class="steps" role="list">
+        {
+          method.map((m, i) => (
+            <li class="step" data-reveal style={`--i:${i}`}>
+              <span class="step-num tabular" aria-hidden="true" data-pop>{i + 1}</span>
+              <h3 class="h3"><span class="sr-only">{i + 1}. </span>{m.title}</h3>
+              <p class="body">{m.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <TestimonialCarousel />
+
+  <NetworkSection />
+
+  <!-- ============ Digitális jelenlét ============ -->
+  <section class="section section-blush" aria-labelledby="digital-title">
+    <div class="container split">
+      <div data-reveal>
+        <Visual
+          image={phone}
+          ratio="4 / 3"
+          focus="62% 75%"
+          label="Okostelefon kezdőképernyője Facebook, Instagram, YouTube és Messenger alkalmazásokkal"
+        />
+      </div>
+      <div class="stack" data-reveal style="--i:1">
+        <p class="eyebrow">Digitális jelenlét</p>
+        <h2 id="digital-title" class="h2">Ott vagyok, ahol a vevők keresnek.</h2>
+        <p class="body">
+          A vevők ma már nem csak hirdetési portálokon böngésznek: görgetnek, kommentelnek, megosztanak. Ezért minden
+          közösségi csatornán jelen vagyok, és az ingatlanokat ott is megmozgatom célzott kampányokkal, igényes
+          tartalommal és gyors válaszokkal.
+        </p>
+        <p class="body">
+          Így az Ön otthona nem csak egy hirdetés lesz a sok közül, hanem egy történet, amelyet a megfelelő vevők
+          meglátnak.
+        </p>
+        <ul class="chip-row channel-row" role="list">
+          {
+            channels.map((c) => (
+              <li class="chip">
+                {'brand' in c ? (
+                  <svg
+                    class="ch-mark"
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    style={`color:#${c.brand.hex}`}
+                  >
+                    <path fill="currentColor" d={c.brand.path} />
+                  </svg>
+                ) : (
+                  <Icon name={c.icon} size={17} class="ch-mark ch-line" />
+                )}
+                {c.name}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const wrap = document.querySelector<HTMLElement>('[data-marquee]');
+  const track = wrap?.querySelector<HTMLElement>('.marquee-track');
+
+  if (wrap && track) {
+    // Same calm speed on every screen: duration follows the width of one loop.
+    // Measured when the browser has laid the band out anyway (and again if fonts or the
+    // screen change its width), so the page never lays out early just to read it.
+    const PX_PER_SECOND = 38;
+    new ResizeObserver(() => {
+      const loop = track.scrollWidth / 2;
+      if (loop > 0) track.style.setProperty('--marquee-dur', `${(loop / PX_PER_SECOND).toFixed(1)}s`);
+    }).observe(track);
+
+    // No work while the band is off screen.
+    new IntersectionObserver(([entry]) => {
+      wrap.classList.toggle('is-offscreen', !entry.isIntersecting);
+    }).observe(wrap);
+  }
+</script>
+
+<style>
+  /* Hero */
+  .hero {
+    padding-top: calc(var(--header-h) + clamp(2.5rem, 7vw, 5rem));
+    padding-bottom: clamp(3rem, 7vw, 5rem);
+    background:
+      radial-gradient(55% 60% at 100% 0%, rgb(252 228 216 / 0.95), transparent 70%),
+      radial-gradient(45% 45% at 0% 0%, rgb(253 240 232 / 0.9), transparent 70%),
+      var(--paper);
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    gap: clamp(3rem, 6vw, 5rem);
+    align-items: center;
+  }
+  @media (min-width: 60rem) {
+    .hero-grid {
+      grid-template-columns: 1.2fr 0.8fr;
+    }
+  }
+  .hero-copy > * + * {
+    margin-top: 1.5rem;
+  }
+  .hero-copy .btn-row {
+    margin-top: 2.25rem;
+  }
+  .hero .display .serif {
+    color: var(--wine);
+  }
+  .hero .lead {
+    max-width: 38rem;
+  }
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 2.5rem;
+    margin-top: 3rem !important;
+  }
+  /* Phones: an even 2 + 1 grid instead of a ragged wrap */
+  @media (max-width: 30rem) {
+    .hero-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem 1rem;
+      margin-top: 2.5rem !important;
+    }
+    .hero-stats dd {
+      font-size: 1.5rem;
+    }
+  }
+  .hero-stats div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.2rem;
+  }
+  .hero-stats dt {
+    font-size: 0.875rem;
+    color: var(--text-3);
+  }
+  .hero-stats dd {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .hero-stats .unit {
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+    color: var(--wine);
+    white-space: pre;
+  }
+
+  .hero-visual {
+    position: relative;
+    max-width: 28rem;
+    width: 100%;
+    margin-inline: auto;
+  }
+  .glass-caption {
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    display: grid;
+    gap: 0.1rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 1.1rem;
+    background: rgb(255 250 247 / 0.78);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7);
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .glass-caption strong {
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  .glass-caption span {
+    font-size: 0.875rem;
+    color: rgb(43 32 35 / 0.75);
+    font-weight: 500;
+  }
+  .award-chip {
+    display: flex;
+    width: fit-content;
+    margin: 1.25rem auto 0;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.6rem 1rem 0.6rem 0.6rem;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: var(--shadow-2);
+    line-height: 1.15;
+  }
+  .award-chip small {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-3);
+  }
+  .award-chip strong {
+    font-size: 0.9375rem;
+    font-weight: 650;
+  }
+  .award-icon {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--blush);
+    color: var(--wine);
+  }
+  /* Keyword band: moves slowly right to left, pauses on hover or with its button.
+     Off by default and under reduced motion, where the still grid below shows instead. */
+  .marquee-wrap {
+    display: none;
+    position: relative;
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+  }
+  .marquee {
+    overflow: hidden;
+    padding-block: 0.25rem;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee var(--marquee-dur, 90s) linear infinite;
+  }
+  /* Two identical halves, each wider than any screen; sliding by exactly one half loops seamlessly. */
+  .marquee-group {
+    display: flex;
+    gap: 0.625rem;
+    padding-right: 0.625rem;
+  }
+  .marquee .chip {
+    min-height: 2.75rem;
+    padding: 0.55rem 1.1rem;
+    white-space: nowrap;
+    background: rgb(255 255 255 / 0.7);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  @keyframes marquee {
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+  .marquee-wrap.is-offscreen .marquee-track {
+    animation-play-state: paused;
+  }
+  @media (hover: hover) {
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+  }
+  @media (max-width: 29.99rem) {
+    .marquee {
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .marquee-wrap {
+      display: block;
+    }
+    /* The still list stays for screen readers only. */
+    .keyword-row {
+      position: absolute !important;
+      width: 1px;
+      height: 1px;
+      margin: -1px !important;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  }
+
+  /* Still grid (reduced motion): 2 × 4 on phones and tablets, 4 × 2 on desktop,
+     so every row is full and no chip is left on a line by itself. */
+  .keyword-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr; /* a chip that wraps makes every row taller, not just its own */
+    gap: 0.5rem;
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+  }
+  @media (min-width: 60rem) {
+    .keyword-row {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.625rem;
+    }
+  }
+  .keyword-row .chip {
+    justify-content: center;
+    min-height: 2.75rem;
+    padding-block: 0.55rem;
+    /* Half the one-line height: a pill on one line, a soft tile when the text wraps. */
+    border-radius: 1.375rem;
+    text-align: center;
+    text-wrap: balance;
+    background: rgb(255 255 255 / 0.7);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  @media (max-width: 29.99rem) {
+    .keyword-row .chip {
+      padding-inline: 0.6rem;
+      font-size: 0.875rem;
+    }
+  }
+
+  /* Intro */
+  .intro-visual {
+    position: relative;
+    padding-bottom: 18%;
+    padding-right: 12%;
+  }
+  .intro-visual :global(.intro-inset) {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 52%;
+    border: 6px solid var(--paper);
+    box-shadow: var(--shadow-3);
+  }
+  .stack > .check-list {
+    margin-top: 1.75rem;
+  }
+  .stack > .link-arrow {
+    margin-top: 1.75rem;
+  }
+
+  /* Services */
+  .svc-grid {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 40rem) {
+    .svc-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 64rem) {
+    .svc-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .svc-grid .svc-card {
+    background: var(--cream);
+    box-shadow: none;
+    transition: transform var(--spring-dur) var(--spring);
+  }
+  .svc-card > * + * {
+    margin-top: 0.75rem;
+  }
+  .svc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+  }
+  .svc-icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 1rem;
+    background: #fff;
+    color: var(--wine);
+    box-shadow: var(--shadow-1);
+  }
+  .svc-num {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-3);
+  }
+  .center-link {
+    display: flex;
+    justify-content: center;
+    margin-top: 3rem;
+  }
+
+  /* Method */
+  .steps {
+    display: grid;
+    gap: 2.5rem 1.5rem;
+    counter-reset: step;
+  }
+  @media (min-width: 48rem) {
+    .steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 64rem) {
+    .steps {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .step {
+    position: relative;
+    padding-top: 4.25rem;
+  }
+  .step > * + * {
+    margin-top: 0.6rem;
+  }
+  .step-num {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: var(--wine);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.125rem;
+  }
+  @media (min-width: 64rem) {
+    .step::before {
+      content: '';
+      position: absolute;
+      top: 1.5rem;
+      left: 3.75rem;
+      right: -0.75rem;
+      height: 1px;
+      background: linear-gradient(90deg, var(--rose), transparent);
+    }
+    .step:last-child::before {
+      display: none;
+    }
+  }
+  .channel-row {
+    margin-top: 1.75rem;
+  }
+  .channel-row .chip {
+    gap: 0.45rem;
+    padding-left: 0.7rem;
+    background: rgb(255 255 255 / 0.75);
+  }
+  .channel-row :global(.ch-mark) {
+    width: 1.05rem;
+    height: 1.05rem;
+    flex: none;
+  }
+  .channel-row :global(.ch-line) {
+    color: var(--wine);
+  }
+  @media (prefers-contrast: more) {
+    .channel-row .chip svg {
+      color: currentColor !important;
+    }
+  }
+</style>

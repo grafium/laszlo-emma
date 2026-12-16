@@ -1,0 +1,170 @@
+---
+import { contact, nav } from '../data/site';
+import LogoMark from './LogoMark.astro';
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="/" class="footer-logo">
+        <LogoMark class="brand-mark" />
+        <span><strong>László Emma</strong> otthonszakértő, Budapest</span>
+      </a>
+      <p>
+        Használt és újszerű ingatlanok értékesítése Budapesten, a XIII. kerület és a Marina Part szakértőjeként, az
+        Otthon Centrum hálózatának erejével.
+      </p>
+    </div>
+
+    <nav aria-labelledby="f-pages">
+      <h3 id="f-pages">Oldalak</h3>
+      <ul role="list">
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div>
+      <h3>Elérhetőség</h3>
+      <ul role="list">
+        <li><a href={contact.phoneHref} class="tabular">{contact.phone}</a></li>
+        <li><a href={contact.emailHref}>{contact.email}</a></li>
+        <li><a href={contact.facebookHref} target="_blank" rel="noopener">Facebook: {contact.facebook}</a></li>
+        <li><a href={contact.instagramHref} target="_blank" rel="noopener">Instagram: {contact.instagram}</a></li>
+        <li class="muted">{contact.hours}</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Iroda</h3>
+      <address>
+        <a href={contact.mapHref} target="_blank" rel="noopener">{contact.office}</a>
+        <span>{contact.addressLine1}</span>
+        <span>{contact.addressLine2}</span>
+      </address>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span>© 2026 László Emma · Otthonszakértő</span>
+    <span>Az <a href={contact.ocHome} target="_blank" rel="noopener">Otthon Centrum hálózatának tagja</a></span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--ink);
+    color: rgb(252 228 216 / 0.72);
+    padding: clamp(4rem, 8vw, 6rem) 0 calc(6rem + env(safe-area-inset-bottom));
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+  @media (min-width: 64rem) {
+    .site-footer {
+      padding-bottom: 2.5rem;
+    }
+  }
+  .footer-grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+  @media (min-width: 36rem) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem 2rem;
+    }
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 64rem) {
+    .footer-grid {
+      grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+    }
+    .footer-brand {
+      grid-column: auto;
+    }
+  }
+  /* Comfortable tap targets on touch screens */
+  @media (pointer: coarse) {
+    ul {
+      gap: 0.1rem;
+    }
+    ul a,
+    address a {
+      display: inline-block;
+      padding-block: 0.6rem;
+    }
+  }
+  .footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 2.75rem;
+    color: var(--blush);
+    margin-bottom: 1rem;
+  }
+  .footer-logo strong {
+    font-weight: 650;
+  }
+  /* On the dark footer the house and letters are drawn light; the key keeps its pink. */
+  .footer-logo :global(.brand-mark) {
+    height: 2.35rem;
+    color: var(--blush);
+  }
+  .footer-brand p {
+    max-width: 24rem;
+    text-wrap: pretty;
+  }
+  h3 {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 0.9rem;
+  }
+  ul {
+    display: grid;
+    gap: 0.45rem;
+  }
+  a {
+    border-radius: 4px;
+    transition: color 150ms ease;
+  }
+  @media (hover: hover) {
+    a:hover {
+      color: #fff;
+    }
+  }
+  a:active {
+    color: #fff;
+  }
+  address {
+    display: grid;
+    gap: 0.2rem;
+    font-style: normal;
+  }
+  address a {
+    color: var(--blush);
+    font-weight: 600;
+  }
+  .muted {
+    color: rgb(252 228 216 / 0.55);
+  }
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(252 228 216 / 0.12);
+    font-size: 0.8125rem;
+    color: rgb(252 228 216 / 0.55);
+  }
+  .footer-bottom a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgb(252 228 216 / 0.3);
+  }
+</style>

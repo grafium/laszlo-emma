@@ -1,0 +1,674 @@
+---
+import Icon from './Icon.astro';
+import LogoMark from './LogoMark.astro';
+import { contact, nav } from '../data/site';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href);
+---
+
+<div class="scroll-sentinel" data-scroll-sentinel aria-hidden="true"></div>
+
+<header class="site-header" data-header data-scrolled="false">
+  <div class="container header-inner">
+    <a href="/" class="brand">
+      <LogoMark class="brand-mark" />
+      <span class="brand-text">
+        <strong>László Emma</strong>{' '}
+        <span>otthonszakértő, Budapest</span>
+      </span>
+      <span class="sr-only"> – Kezdőlap</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Fő navigáció">
+      <ul role="list">
+        {
+          nav.slice(1).map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <a class="btn header-call" href={contact.phoneHref} aria-label={`Hívjon bizalommal ${contact.phone}`}>
+      <Icon name="phone" />
+      <span class="header-call-text">
+        <small>Hívjon bizalommal</small>
+        <span class="tabular">{contact.phone}</span>
+      </span>
+    </a>
+
+    <!-- Below 64rem the links don't fit in the bar: this opens them full screen. -->
+    <button
+      class="menu-toggle"
+      type="button"
+      data-menu-toggle
+      aria-expanded="false"
+      aria-controls="site-menu"
+      aria-label="Menü megnyitása"
+    >
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Full-screen menu: grows as a circle out of the menu button, links rise in one after another. -->
+<div class="site-menu" id="site-menu" data-menu inert>
+  <div class="container menu-inner">
+    <nav aria-label="Mobil navigáció">
+      <ul role="list" class="menu-links">
+        {
+          nav.map((item, i) => (
+            <li style={`--i:${i}`}>
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                <span class="menu-num tabular">{item.num}</span>
+                <span class="menu-label">{item.label}</span>
+                <Icon name="arrow" size={20} class="menu-arrow" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="menu-foot">
+      <a class="btn menu-call" href={contact.phoneHref} aria-label={`Hívás: ${contact.phone}`}>
+        <Icon name="phone" /><span class="tabular">{contact.phone}</span>
+      </a>
+      <a class="menu-mail" href={contact.emailHref}><Icon name="mail" size={18} /><span>{contact.email}</span></a>
+      <div class="menu-social">
+        <a href={contact.facebookHref} target="_blank" rel="noopener" aria-label={`Facebook: ${contact.facebook}`}>
+          <Icon name="facebook" size={22} />
+        </a>
+        <a href={contact.instagramHref} target="_blank" rel="noopener" aria-label={`Instagram: ${contact.instagram}`}>
+          <Icon name="instagram" size={22} />
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile: round call button in the thumb's corner; the handset rings every few seconds. -->
+<a class="call-fab" href={contact.phoneHref} aria-label={`Ingyenes konzultáció – hívás: ${contact.phone}`}>
+  <span class="call-fab-icon"><Icon name="phone" size={24} /></span>
+</a>
+
+<style>
+  .scroll-sentinel {
+    position: absolute;
+    top: 0;
+    height: 1px;
+    width: 1px;
+  }
+
+  /* ---------- Translucent header ---------- */
+  .site-header {
+    --menu-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --menu-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    height: var(--header-h);
+    background: rgb(255 250 247 / 0.72);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    transition: background-color 500ms ease;
+    view-transition-name: site-header;
+  }
+  /* Scroll-edge effect instead of a hard divider: appears only when content is underneath. */
+  .site-header::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 1px;
+    background: var(--line);
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+  .site-header[data-scrolled='true']::after {
+    opacity: 1;
+  }
+  .header-inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 2.75rem;
+    border-radius: 12px;
+    min-width: 0;
+  }
+  .brand:active {
+    opacity: 0.7;
+  }
+  .brand :global(.brand-mark) {
+    height: 2.35rem;
+    color: var(--logo-wine);
+  }
+  .brand-text {
+    display: grid;
+    line-height: 1.15;
+  }
+  .brand-text strong {
+    font-size: 1rem;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    transition: color 500ms ease;
+  }
+  .brand-text span {
+    font-size: 0.75rem;
+    color: var(--text-2);
+    letter-spacing: 0.005em;
+    transition: color 500ms ease;
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+  .desktop-nav ul {
+    display: flex;
+    gap: 0.15rem;
+  }
+  .desktop-nav a {
+    display: block;
+    padding: 0.45rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--text-2);
+    transition:
+      color 150ms ease,
+      background-color 150ms ease;
+  }
+  @media (hover: hover) {
+    .desktop-nav a:hover {
+      color: var(--text);
+      background: rgb(153 57 85 / 0.06);
+    }
+  }
+  .desktop-nav a:active {
+    background: rgb(153 57 85 / 0.12);
+  }
+  .desktop-nav a[aria-current='page'] {
+    color: var(--wine);
+    background: rgb(153 57 85 / 0.09);
+    font-weight: 600;
+  }
+
+  .header-call {
+    min-height: 2.5rem;
+    padding: 0.4rem 1rem 0.4rem 0.85rem;
+    display: none;
+  }
+  .header-call-text {
+    display: none;
+    line-height: 1.1;
+    text-align: left;
+  }
+  .header-call-text small {
+    display: block;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    opacity: 0.85;
+    letter-spacing: 0.01em;
+  }
+  .header-call-text span {
+    font-size: 0.875rem;
+  }
+
+  @media (min-width: 64rem) {
+    .desktop-nav,
+    .header-call {
+      display: flex;
+    }
+    .header-call {
+      padding: 0;
+      width: 2.5rem;
+    }
+  }
+  @media (min-width: 80rem) {
+    .header-call {
+      width: auto;
+      padding: 0.4rem 1.1rem 0.4rem 0.9rem;
+    }
+    .header-call-text {
+      display: block;
+    }
+  }
+  /* Brand subtitle gives way before the links do */
+  @media (min-width: 64rem) and (max-width: 71.99rem) {
+    .brand-text span {
+      display: none;
+    }
+    .desktop-nav a {
+      padding-inline: 0.65rem;
+    }
+  }
+
+  /* ---------- Menu button: three lines that fold into a cross ---------- */
+  .menu-toggle {
+    position: relative;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--wine);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      background-color 400ms ease,
+      transform var(--spring-dur) var(--spring);
+  }
+  .menu-toggle:active {
+    transform: scale(0.92);
+    transition-duration: 400ms, var(--press);
+    transition-timing-function: ease, ease-out;
+  }
+  .menu-toggle span {
+    position: absolute;
+    top: calc(50% - 0.8px);
+    left: 13px;
+    width: 18px;
+    height: 1.6px;
+    border-radius: 2px;
+    background: #fff;
+    transition:
+      transform 500ms var(--menu-ease-out),
+      opacity 300ms ease,
+      width 400ms var(--menu-ease-out),
+      background-color 400ms ease;
+  }
+  .menu-toggle span:nth-child(1) {
+    transform: translateY(-5.5px);
+  }
+  .menu-toggle span:nth-child(3) {
+    width: 12px;
+    transform: translateY(5.5px);
+  }
+  :global(html.menu-open) .menu-toggle {
+    background: var(--blush);
+  }
+  :global(html.menu-open) .menu-toggle span {
+    background: var(--wine-800);
+  }
+  :global(html.menu-open) .menu-toggle span:nth-child(1) {
+    transform: rotate(45deg);
+  }
+  :global(html.menu-open) .menu-toggle span:nth-child(2) {
+    opacity: 0;
+  }
+  :global(html.menu-open) .menu-toggle span:nth-child(3) {
+    width: 18px;
+    transform: rotate(-45deg);
+  }
+
+  /* Over the open menu the bar keeps its look; only its scroll-edge line goes. */
+  :global(html.menu-open) .site-header::after {
+    opacity: 0;
+  }
+
+  /* ---------- Full-screen menu (same paper, blush and wine as the pages) ---------- */
+  .site-menu {
+    --menu-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --menu-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --origin: var(--menu-x, calc(100% - 2.5rem)) var(--menu-y, calc(var(--header-h) / 2));
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    display: flex;
+    flex-direction: column;
+    padding: calc(var(--header-h) + 1.25rem) 0 calc(1.5rem + env(safe-area-inset-bottom));
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    color: var(--text);
+    /* The site's blush fading into its paper: warm enough that the growing circle shows
+       against the pages, light enough to read as the same site. */
+    background:
+      radial-gradient(80% 55% at 100% 0%, var(--blush), transparent 75%),
+      linear-gradient(170deg, #fdeee5 0%, var(--paper) 70%);
+    clip-path: circle(0% at var(--origin));
+    visibility: hidden;
+    transition:
+      clip-path 900ms var(--menu-ease-in-out),
+      visibility 0s 900ms;
+  }
+  :global(html.menu-open) .site-menu {
+    clip-path: circle(150% at var(--origin));
+    visibility: visible;
+    transition:
+      clip-path 900ms var(--menu-ease-in-out),
+      visibility 0s;
+  }
+  .menu-inner {
+    /* Centred when it fits; when it doesn't, it starts at the top and scrolls. */
+    margin-block: auto;
+  }
+  .menu-links {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  .menu-links li {
+    border-bottom: 1px solid var(--line);
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+      opacity 600ms var(--menu-ease-out),
+      transform 700ms var(--menu-ease-out);
+  }
+  :global(html.menu-open) .menu-links li {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(250ms + var(--i) * 60ms);
+  }
+  /* Rows set like the site's headings: display face, bold, tight tracking. */
+  .menu-links a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 0.25rem;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.15rem + 1.8vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    transition: color 150ms ease;
+  }
+  .menu-label {
+    flex: 1;
+    min-width: 0;
+  }
+  .menu-num {
+    min-width: 1.6rem;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--wine);
+  }
+  .menu-links :global(.menu-arrow) {
+    flex: none;
+    color: var(--wine);
+    opacity: 0.35;
+    transition:
+      opacity 150ms ease,
+      transform var(--spring-dur) var(--spring);
+  }
+  @media (hover: hover) {
+    .menu-links a:hover {
+      color: var(--wine);
+    }
+    .menu-links a:hover :global(.menu-arrow) {
+      opacity: 1;
+      transform: translateX(3px);
+    }
+  }
+  .menu-links a:active {
+    color: var(--wine);
+    opacity: 0.75;
+  }
+  .menu-links a[aria-current='page'] {
+    color: var(--wine);
+  }
+  .menu-links a[aria-current='page'] :global(.menu-arrow) {
+    opacity: 1;
+  }
+  /* Phone number as a centred button, the e-mail address centred under it. */
+  .menu-foot {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 600ms ease 200ms;
+  }
+  :global(html.menu-open) .menu-foot {
+    opacity: 1;
+    transition-delay: 700ms;
+  }
+  .menu-call {
+    min-width: min(100%, 17rem);
+    justify-content: center;
+    font-size: 1.0625rem;
+  }
+  .menu-mail {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    color: var(--wine);
+    font-weight: 600;
+  }
+  .menu-mail:active {
+    opacity: 0.7;
+  }
+  .menu-social {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+  .menu-social a {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    color: var(--wine);
+    background: rgb(153 57 85 / 0.09);
+    transition:
+      background-color 150ms ease,
+      transform var(--spring-dur) var(--spring);
+  }
+  @media (hover: hover) {
+    .menu-social a:hover {
+      background: rgb(153 57 85 / 0.15);
+    }
+  }
+  .menu-social a:active {
+    transform: scale(0.92);
+    transition-duration: 150ms, var(--press);
+  }
+
+  /* Short screens (small and landscape phones): tighter rows, two columns when really short */
+  @media (max-height: 44rem) {
+    .menu-links a {
+      padding-block: 0.6rem;
+      font-size: 1.375rem;
+    }
+    .menu-foot {
+      margin-top: 1.25rem;
+    }
+  }
+  @media (max-height: 30rem) {
+    .menu-links {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 2rem;
+    }
+    .menu-links a {
+      padding-block: 0.45rem;
+      font-size: 1.15rem;
+    }
+  }
+
+  /* ---------- Mobile call button (bottom right) ---------- */
+  .call-fab {
+    position: fixed;
+    z-index: 40;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    color: #fff;
+    background: var(--wine);
+    box-shadow:
+      0 10px 24px -6px rgb(94 31 53 / 0.45),
+      0 2px 6px rgb(94 31 53 / 0.2);
+    touch-action: manipulation;
+    view-transition-name: call-fab;
+    animation: fab-in 700ms var(--spring) 400ms backwards;
+    transition: transform var(--spring-dur) var(--spring);
+  }
+  .call-fab:active {
+    transform: scale(0.92);
+    transition-duration: var(--press);
+    transition-timing-function: ease-out;
+  }
+  /* Two soft rings spread out from the button each time it rings. */
+  .call-fab::before,
+  .call-fab::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--wine);
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+    animation: fab-pulse 4s cubic-bezier(0.16, 1, 0.3, 1) 1.2s infinite;
+  }
+  .call-fab::after {
+    animation-delay: 1.45s;
+  }
+  .call-fab-icon {
+    display: grid;
+    transform-origin: 50% 55%;
+    animation: fab-ring 4s ease-in-out 1.2s infinite;
+  }
+  @keyframes fab-in {
+    from {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+  }
+  /* The handset shakes for about 0.7 s, then rests: a ring, not a constant wobble. */
+  @keyframes fab-ring {
+    0%,
+    18%,
+    100% {
+      rotate: 0deg;
+    }
+    2% {
+      rotate: -18deg;
+    }
+    4% {
+      rotate: 16deg;
+    }
+    6% {
+      rotate: -16deg;
+    }
+    8% {
+      rotate: 14deg;
+    }
+    10% {
+      rotate: -12deg;
+    }
+    12% {
+      rotate: 9deg;
+    }
+    14% {
+      rotate: -5deg;
+    }
+    16% {
+      rotate: 2deg;
+    }
+  }
+  @keyframes fab-pulse {
+    0% {
+      opacity: 0.45;
+      transform: scale(1);
+    }
+    40%,
+    100% {
+      opacity: 0;
+      transform: scale(1.8);
+    }
+  }
+  /* Nothing rings while the menu covers the page. */
+  :global(html.menu-open) .call-fab,
+  :global(html.menu-open) .call-fab::before,
+  :global(html.menu-open) .call-fab::after,
+  :global(html.menu-open) .call-fab-icon {
+    animation-play-state: paused;
+  }
+
+  @media (min-width: 64rem) {
+    .menu-toggle,
+    .site-menu,
+    .call-fab {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* A plain cross-fade instead of the growing circle and rising links. */
+    .site-menu,
+    :global(html.menu-open) .site-menu {
+      clip-path: none;
+    }
+    .site-menu {
+      opacity: 0;
+      transition:
+        opacity 250ms ease,
+        visibility 0s 250ms;
+    }
+    :global(html.menu-open) .site-menu {
+      opacity: 1;
+      transition:
+        opacity 250ms ease,
+        visibility 0s;
+    }
+    .menu-links li,
+    :global(html.menu-open) .menu-links li,
+    .menu-foot,
+    :global(html.menu-open) .menu-foot {
+      transform: none;
+      transition: opacity 250ms ease;
+      transition-delay: 0s;
+    }
+    .menu-toggle span {
+      transition-duration: 200ms;
+    }
+    /* The call button stays still: no shaking, no rings. */
+    .call-fab,
+    .call-fab::before,
+    .call-fab::after,
+    .call-fab-icon {
+      animation: none;
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .site-header {
+      background: var(--paper);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+  }
+  @media (prefers-contrast: more) {
+    .site-header {
+      background: #fff;
+      box-shadow: 0 0 0 1.5px var(--wine-800);
+    }
+    .call-fab {
+      box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--wine-800);
+    }
+  }
+</style>

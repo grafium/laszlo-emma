@@ -1,0 +1,398 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import Stats from '../components/Stats.astro';
+import { contact, testimonials } from '../data/site';
+
+const [featured, ...rest] = testimonials;
+const traits = ['Profi', 'Precíz', 'Gyors', 'Segítőkész', 'Megbízható', 'Rugalmas'];
+const places = [
+  { name: 'Marina Part', area: 'Vizafogó, XIII. kerület' },
+  { name: 'Újlipótváros', area: 'XIII. kerület' },
+  { name: 'Angyalföld', area: 'XIII. kerület' },
+  { name: 'Erzsébetváros', area: 'VII. kerület' },
+];
+---
+
+<BaseLayout
+  title="Referenciák | László Emma, otthonszakértő"
+  share="9,3/10 átlagos ügyfélértékelés az Otthon Centrumnál."
+  description="Valós ügyfélvélemények László Emmáról: 9,3/10 átlagos értékelés az Otthon Centrumnál. Profi, precíz, gyors és megbízható ingatlanértékesítés Budapesten."
+>
+  <!-- ============ Hero ============ -->
+  <section class="ref-hero">
+    <div class="container ref-hero-grid">
+      <div class="ref-copy">
+        <p class="eyebrow" data-enter>Referenciák</p>
+        <h1 class="display" data-enter style="--i:1">
+          Elégedett ügyfelek, <span class="serif">sikeres új kezdetek</span>
+        </h1>
+        <p class="lead" data-enter style="--i:2">
+          A legjobb bizonyíték mindig az ügyfeleim véleménye. Az alábbi értékelések az Otthon Centrum hivatalos oldalán,
+          valós ügyfelektől érkeztek.
+        </p>
+      </div>
+      <div class="score-card" data-reveal style="--i:2">
+        <p class="score">
+          <span class="tabular" data-count="9.3" data-decimals="1">9.3</span><small>/10</small>
+        </p>
+        <p class="score-label">átlagos ügyfélértékelés</p>
+        <div class="stars" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map((j) => (
+            <span data-pop style={`--j:${j}`}>
+              <Icon name="star" size={20} />
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="traits" data-reveal style="--i:3">
+        <p>Ügyfeleim leggyakrabban így jellemzik a munkámat:</p>
+        <ul class="chip-row" role="list">
+          {traits.map((t) => <li class="chip">{t}</li>)}
+        </ul>
+      </div>
+
+      <figure class="featured" data-reveal>
+        <span class="featured-mark" aria-hidden="true"><Icon name="quote" size={28} /></span>
+        <span class="featured-score tabular">{featured.score}</span>
+        <blockquote>„{featured.text}”</blockquote>
+        <figcaption>
+          <span class="avatar" aria-hidden="true">{featured.initial}</span>
+          <span><strong>{featured.name}</strong>{featured.role} · Otthon Centrum értékelés</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ Vélemények ============ -->
+  <section class="section section-tint" aria-labelledby="rev-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Vélemények</p>
+        <h2 id="rev-title" class="h2">Amit az ügyfeleim mondanak</h2>
+      </div>
+      <ul class="reviews" role="list">
+        {
+          rest.map((t, i) => (
+            <li class="review" data-reveal style={`--i:${i % 3}`}>
+              <figure>
+                <span class="review-score tabular">
+                  <Icon name="star" size={14} />
+                  {t.score}
+                </span>
+                <blockquote>„{t.text}”</blockquote>
+                <figcaption>
+                  <span class="avatar" aria-hidden="true">{t.initial}</span>
+                  <span>
+                    <strong>{t.name}</strong>
+                    {t.role}
+                  </span>
+                </figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="source" data-reveal>
+        Forrás: <a href={contact.ocProfile} target="_blank" rel="noopener">László Emma profilja az Otthon Centrum oldalán</a
+        >. A nevek adatvédelmi okból rövidítve szerepelnek.
+      </p>
+    </div>
+  </section>
+
+  <Stats title="Hat év számokban" />
+
+  <!-- ============ Referencia-területek ============ -->
+  <section class="section" aria-labelledby="places-title">
+    <div class="container split">
+      <div class="stack" data-reveal>
+        <p class="eyebrow">Referencia-területek</p>
+        <h2 id="places-title" class="h2">Ahol már <span class="serif">otthon vagyok</span></h2>
+        <p class="body">
+          Munkám központja a XIII. kerület és a Marina Part, de az Otthon Centrum hálózatának köszönhetően Budapest más
+          kerületeiben is képviselem ügyfeleimet. Aktuális kínálatomat az Otthon Centrum oldalán tekintheti meg.
+        </p>
+        <a class="btn" href={contact.ocProfile} target="_blank" rel="noopener">Aktuális kínálatom</a>
+      </div>
+      <ul class="places" role="list" data-reveal style="--i:1">
+        {
+          places.map((p) => (
+            <li>
+              <span class="place-icon">
+                <Icon name="pin" size={20} />
+              </span>
+              <span>
+                <strong>{p.name}</strong>
+                {p.area}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="container">
+      <div class="review-ask" data-reveal>
+        <div>
+          <h3 class="h3">Dolgoztunk már együtt?</h3>
+          <p class="body">Nagyon hálás vagyok minden visszajelzésért. Ossza meg tapasztalatát az Otthon Centrum oldalán!</p>
+        </div>
+        <a class="btn btn-secondary" href={contact.ocProfile} target="_blank" rel="noopener">Értékelést írok</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ref-hero {
+    padding-top: calc(var(--header-h) + clamp(2.5rem, 7vw, 5.5rem));
+    padding-bottom: clamp(4rem, 9vw, 7rem);
+    background:
+      radial-gradient(60% 70% at 100% 0%, rgb(252 228 216 / 0.9), transparent 70%),
+      var(--paper);
+  }
+  .ref-hero-grid {
+    display: grid;
+    gap: 2.5rem;
+    align-items: end;
+  }
+  @media (min-width: 60rem) {
+    .ref-hero-grid {
+      grid-template-columns: 1fr auto;
+    }
+  }
+  .ref-copy > * + * {
+    margin-top: 1.25rem;
+  }
+  .ref-copy .lead {
+    max-width: 40rem;
+  }
+  .ref-copy .serif {
+    color: var(--wine);
+  }
+  .score-card {
+    justify-self: start;
+    padding: 1.75rem 2rem;
+    border-radius: var(--r-xl);
+    background: var(--wine);
+    color: var(--blush);
+    box-shadow: var(--shadow-2);
+  }
+  .score {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 4.5rem;
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+  .score small {
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    color: var(--rose);
+  }
+  .score-label {
+    margin-top: 0.4rem;
+    font-weight: 500;
+  }
+  .stars {
+    display: flex;
+    gap: 0.2rem;
+    margin-top: 0.9rem;
+    color: var(--blush);
+  }
+  .stars > span {
+    display: flex;
+  }
+  .stars :global(svg) {
+    fill: currentColor;
+  }
+  .traits {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    color: var(--text-2);
+  }
+  .traits .chip {
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  .featured {
+    position: relative;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    padding: clamp(2rem, 5vw, 3.5rem);
+    border-radius: var(--r-xl);
+    background: #fff;
+    box-shadow: var(--shadow-2);
+  }
+  .featured-mark {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 1.1rem;
+    background: var(--blush);
+    color: var(--wine);
+  }
+  .featured-score {
+    position: absolute;
+    top: clamp(2rem, 5vw, 3.5rem);
+    right: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    color: var(--wine);
+  }
+  .featured blockquote {
+    margin-top: 1.5rem;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.25rem, 1rem + 1.1vw, 1.75rem);
+    line-height: 1.45;
+    letter-spacing: -0.015em;
+    text-wrap: pretty;
+  }
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    line-height: 1.3;
+    color: var(--text-3);
+    font-size: 0.9375rem;
+  }
+  figcaption strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 650;
+    font-size: 1rem;
+  }
+  .avatar {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--wine);
+    color: var(--blush);
+    font-family: var(--font-serif);
+    font-style: italic;
+  }
+
+  .reviews {
+    columns: 1;
+    column-gap: 1rem;
+  }
+  @media (min-width: 42rem) {
+    .reviews {
+      columns: 2;
+    }
+  }
+  @media (min-width: 64rem) {
+    .reviews {
+      columns: 3;
+    }
+  }
+  .review {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+  }
+  .review figure {
+    padding: 1.5rem;
+    border-radius: var(--r-l);
+    background: #fff;
+    box-shadow: var(--shadow-1);
+  }
+  .review-score {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    background: var(--blush);
+    color: var(--wine);
+    font-weight: 700;
+    font-size: 0.8125rem;
+  }
+  .review-score :global(svg) {
+    fill: currentColor;
+  }
+  .review blockquote {
+    margin-top: 1rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .review figcaption {
+    padding-top: 1rem;
+    margin-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+  .source {
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+    color: var(--text-3);
+  }
+  .source a {
+    color: var(--wine);
+    font-weight: 600;
+  }
+
+  .stack > .btn {
+    margin-top: 2rem;
+  }
+  .places {
+    display: grid;
+    gap: 0.75rem;
+  }
+  @media (min-width: 36rem) {
+    .places {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .places li {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1.25rem;
+    border-radius: var(--r-m);
+    background: var(--cream);
+    line-height: 1.3;
+    color: var(--text-2);
+    font-size: 0.9375rem;
+  }
+  .places strong {
+    display: block;
+    color: var(--ink);
+    font-size: 1.0625rem;
+    font-weight: 650;
+  }
+  .place-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--wine);
+  }
+  .review-ask {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border-radius: var(--r-xl);
+    background: var(--blush);
+  }
+  .review-ask .body {
+    margin-top: 0.4rem;
+    color: rgb(43 32 35 / 0.75);
+  }
+</style>

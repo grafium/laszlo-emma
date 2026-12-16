@@ -1,0 +1,93 @@
+---
+import { stats } from '../data/site';
+
+interface Props {
+  title: string;
+  text?: string;
+}
+const { title, text } = Astro.props;
+---
+
+<section class="section section-deep stats" aria-labelledby="stats-title">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">Eredmények</p>
+      <h2 id="stats-title" class="h2">{title}</h2>
+      {text && <p class="lead">{text}</p>}
+    </div>
+    <dl class="stat-grid">
+      {
+        stats.map((s, i) => {
+          const final = s.value.toFixed(s.decimals);
+          return (
+            <div class="stat" data-reveal style={`--i:${i}`}>
+              <dt>{s.label}</dt>
+              <dd>
+                {s.prefix && <span class="unit">{s.prefix}</span>}
+                <span class="num tabular" data-count={s.value} data-decimals={s.decimals} style={`min-width:${final.length}ch`}>
+                  {final}
+                </span>
+                <span class="unit">{s.suffix}</span>
+              </dd>
+            </div>
+          );
+        })
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .stat-grid {
+    display: grid;
+    gap: 1px;
+    border-radius: var(--r-l);
+    overflow: hidden;
+    background: var(--line);
+  }
+  @media (min-width: 40rem) {
+    .stat-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 64rem) {
+    .stat-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: clamp(1.75rem, 3vw, 2.5rem);
+    background: var(--wine-800);
+  }
+  dt {
+    color: var(--text-2);
+    font-size: 1rem;
+    line-height: 1.45;
+    max-width: 16rem;
+  }
+  dd {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.15rem;
+    color: var(--blush);
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+  .num {
+    display: inline-block;
+    font-size: clamp(3rem, 2rem + 3vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+  .unit {
+    font-size: clamp(1.25rem, 1rem + 0.8vw, 1.6rem);
+    letter-spacing: -0.02em;
+    color: var(--rose);
+    white-space: pre;
+  }
+</style>

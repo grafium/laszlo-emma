@@ -1,0 +1,378 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Visual from '../components/Visual.astro';
+import { contact } from '../data/site';
+import doorYellow from '../assets/photos/door-yellow-house.jpg';
+import desk from '../assets/photos/desk-window.jpg';
+import chandelier from '../assets/photos/interior-chandelier.jpg';
+import doorArched from '../assets/photos/door-arched.jpg';
+
+const features = [
+  {
+    image: desk,
+    focus: '50% 55%',
+    label: 'Laptop és telefon egy ablak melletti fa íróasztalon',
+    tag: '01 · Stratégia',
+    title: 'Ingyenes konzultáció és értékesítési stratégia',
+    text: 'Minden sikeres eladás egy jó tervvel kezdődik. Az első, díjmentes találkozón felmérjük az ingatlanát, a céljait és az időkereteit, majd összehasonlító piaci elemzés alapján javaslatot teszek az ideális árra és az értékesítés menetére.',
+    items: [
+      'Személyes felmérés és tanácsadás',
+      'Piaci összehasonlító elemzés',
+      'Árazási és ütemezési javaslat',
+      'Teljesen díjmentes, kötelezettség nélkül',
+    ],
+  },
+  {
+    image: chandelier,
+    focus: '50% 58%',
+    label: 'Elegáns, világos ebédlő kristálycsillárral és magas ablakkal Budapesten',
+    tag: '02 · Marketing',
+    title: 'Megjelenés, amely megállítja a görgetést',
+    text: 'Az ingatlanát úgy mutatom be, hogy a vevők ne csak lássák, hanem el is tudják képzelni benne az életüket. Igényes fotók, érzelmekre ható leírás, kiemelt hirdetések és jelenlét minden közösségi csatornán.',
+    items: [
+      'Professzionális fotók és prezentáció',
+      'Közösségi média kampányok minden csatornán',
+      'Kiemelt megjelenés ingatlanportálokon',
+      'Az OC hálózat és a partnerközvetítők bevonása',
+    ],
+  },
+  {
+    image: doorArched,
+    focus: '50% 45%',
+    label: 'Íves, faragott fa bejárati ajtó virágzó leanderekkel',
+    tag: '03 · Lezárás',
+    title: 'Tárgyalás és ügyintézés a kulcsátadásig',
+    text: 'Kiszűröm a komoly érdeklődőket, megszervezem a bejárásokat, és határozottan képviselem az érdekeit a tárgyalóasztalnál. A szerződéskötéstől a kulcsátadásig mindenben Ön mellett állok jogi, pénzügyi és műszaki háttérrel.',
+    items: [
+      'Vevőszűrés és bejárások szervezése',
+      'Ajánlatok kezelése, tárgyalás',
+      'Ingyenes hiteltanácsadás a vevők számára',
+      'Szerződéskötés és kulcsátadás koordinálása',
+    ],
+  },
+] as const;
+
+const glance = [
+  { icon: 'compass', title: 'Ingyenes konzultáció', text: 'Díjmentes első találkozó és személyre szabott stratégia.' },
+  { icon: 'chart', title: 'Értékmeghatározás', text: 'Piaci összehasonlító elemzés valós adatokból.' },
+  { icon: 'doc', title: 'Dokumentáció', text: 'Iratok rendezése, energetikai tanúsítvány előkészítése.' },
+  { icon: 'camera', title: 'Prémium prezentáció', text: 'Fotók, leírás, hirdetés, amely kiemelkedik.' },
+  { icon: 'social', title: 'Social media', text: 'Célzott kampányok minden közösségi csatornán.' },
+  { icon: 'network', title: 'Hálózati erő', text: 'OC hálózat és több száz partnerközvetítő.' },
+  { icon: 'handshake', title: 'Tárgyalás', text: 'Határozott érdekképviselet a legjobb áért.' },
+  { icon: 'bank', title: 'Hitelügyintézés', text: 'Ingyenes hiteltanácsadás a vevők számára.' },
+] as const;
+
+const faq = [
+  {
+    q: 'Mennyibe kerül az első konzultáció?',
+    a: 'Semmibe. Az első konzultáció, az ingatlan felmérése és az értékesítési stratégia kidolgozása teljesen díjmentes, és semmilyen kötelezettséggel nem jár.',
+  },
+  {
+    q: 'Mennyi idő alatt adható el az ingatlanom?',
+    a: 'Ez az ingatlan adottságaitól és a piaci helyzettől függ, de a jól felépített stratégiának köszönhetően az általam értékesített ingatlanok jellemzően 60 napon belül gazdára találnak.',
+  },
+  {
+    q: 'Mi történik, ha egy másik közvetítő hoz vevőt?',
+    a: 'A közösen meghatározott feltételek változatlanok maradnak, beleértve a díjazást és minden egyéb kondíciót, még akkor is, ha más közvetítő hoz vevőt.',
+  },
+  {
+    q: 'Csak a XIII. kerületben és a Marina Parton dolgozik?',
+    a: 'A fő fókuszom a XIII. kerület és a Marina Part, ahol a legmélyebb helyismerettel rendelkezem. Az Otthon Centrum hálózatának köszönhetően azonban Budapest más kerületeiben is magabiztosan képviselem ügyfeleimet.',
+  },
+  {
+    q: 'Segít az energetikai tanúsítványban és a dokumentumokban?',
+    a: 'Igen. Az energetikai tanúsítvány előkészítésétől a szükséges iratok rendezéséig végigkísérem, hogy semmi ne lassítsa az adásvételt.',
+  },
+  {
+    q: 'Vásárlóként is fordulhatok Önhöz?',
+    a: 'Természetesen. Segítek megtalálni az igényeinek megfelelő otthont, előkészítem a lépéseket, közvetítek az eladóval, és az Otthon Centrum ingyenes hiteltanácsadásával a finanszírozásban is támogatást kap.',
+  },
+];
+---
+
+<BaseLayout
+  title="Szolgáltatások | László Emma, otthonszakértő"
+  share="Minden lépés egy kézben, a díjmentes konzultációtól a kulcsátadásig."
+  description="Teljes körű ingatlanértékesítés Budapesten: ingyenes konzultáció és stratégia, piaci értékelés, prémium marketing és közösségi média, tárgyalás és ügyintézés a kulcsátadásig."
+>
+  <PageHero
+    eyebrow="Szolgáltatások"
+    lead="Az első konzultációtól a kulcsátadásig minden lépést megtervezek, koordinálok és felügyelek. Önnek csak döntenie kell, a többit bízza rám."
+  >
+    <Fragment slot="title">Teljes körű értékesítés, <span class="serif">egy kézben</span></Fragment>
+    <div class="btn-row">
+      <a class="btn" href={contact.phoneHref}><Icon name="phone" />Időpontot kérek</a>
+      <a class="btn btn-secondary" href="#gyik">Gyakori kérdések</a>
+    </div>
+    <div slot="aside" class="offer">
+      <Visual
+        image={doorYellow}
+        focus="35% 55%"
+        sizes="(min-width: 60rem) 31rem, 92vw"
+        label="Egy budapesti ház bejárata, virágládás ablakokkal"
+        ratio="4 / 3"
+        eager
+      />
+      <div class="offer-body">
+        <p class="offer-title">Ingyenes első konzultáció és értékesítési stratégia</p>
+        <p>
+          Minden konzultáció ingyenes. Értékbecslés, stratégia, tanácsadás kötelezettség nélkül, hogy megalapozott
+          döntést hozhasson.
+        </p>
+        <a class="link-arrow" href={contact.phoneHref}>Hívom Emmát</a>
+      </div>
+    </div>
+  </PageHero>
+
+  <!-- ============ Feature rows ============ -->
+  {
+    features.map((f, i) => (
+      <section class:list={['section', { 'section-tint': i % 2 === 1 }]} aria-labelledby={`f-${i}`}>
+        <div class:list={['container', 'split', { reverse: i % 2 === 1 }]}>
+          <div data-reveal>
+            <Visual ratio="5 / 4" image={f.image} focus={f.focus} label={f.label} />
+          </div>
+          <div class="stack" data-reveal style="--i:1">
+            <p class="eyebrow">{f.tag}</p>
+            <h2 id={`f-${i}`} class="h2">
+              {f.title}
+            </h2>
+            <p class="body">{f.text}</p>
+            <ul class="check-list">
+              {f.items.map((it) => (
+                <li>{it}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <!-- ============ At a glance ============ -->
+  <section class="section section-deep" aria-labelledby="glance-title">
+    <div class="container">
+      <div class="section-head center" data-reveal>
+        <p class="eyebrow">Egy pillantásra</p>
+        <h2 id="glance-title" class="h2">Minden, amit megkap tőlem</h2>
+      </div>
+      <ul class="glance" role="list">
+        {
+          glance.map((g, i) => (
+            <li class="glance-item" data-reveal style={`--i:${i % 4}`}>
+              <span class="glance-icon" data-pop>
+                <Icon name={g.icon} />
+              </span>
+              <h3>{g.title}</h3>
+              <p>{g.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="gyik" aria-labelledby="faq-title">
+    <div class="container faq-grid">
+      <div class="stack faq-intro" data-reveal>
+        <p class="eyebrow">Gyakori kérdések</p>
+        <h2 id="faq-title" class="h2">Kérdése van? <span class="serif">Válaszolok.</span></h2>
+        <p class="body">Ha nem találja itt a választ, hívjon bizalommal, szívesen segítek személyesen is.</p>
+        <a class="btn btn-secondary" href={contact.phoneHref}>
+          <Icon name="phone" /><span class="tabular">{contact.phone}</span>
+        </a>
+      </div>
+      <div class="faq-list" data-reveal style="--i:1">
+        {
+          faq.map((f) => (
+            <details class="faq">
+              <summary>
+                <span>{f.q}</span>
+                <span class="faq-toggle" aria-hidden="true" />
+              </summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .offer {
+    border-radius: var(--r-xl);
+    background: #fff;
+    box-shadow: var(--shadow-3);
+    overflow: hidden;
+  }
+  .offer :global(.v) {
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .offer-body {
+    padding: 1.5rem 1.75rem 1.75rem;
+  }
+  .offer-body > * + * {
+    margin-top: 0.75rem;
+  }
+  .offer-title {
+    font-size: 1.25rem;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+  .offer-body p:not(.offer-title) {
+    color: var(--text-2);
+  }
+  .stack > .check-list {
+    margin-top: 1.75rem;
+  }
+
+  .glance {
+    display: grid;
+    gap: 1px;
+    border-radius: var(--r-l);
+    overflow: hidden;
+    background: var(--line);
+  }
+  @media (min-width: 36rem) {
+    .glance {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 64rem) {
+    .glance {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .glance-item {
+    padding: 1.75rem;
+    background: var(--wine-800);
+  }
+  .glance-icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: 1.25rem;
+    border-radius: 0.9rem;
+    background: rgb(252 228 216 / 0.1);
+    color: var(--blush);
+  }
+  .glance-item h3 {
+    font-size: 1.125rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--blush);
+  }
+  .glance-item p {
+    margin-top: 0.35rem;
+    color: var(--text-2);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .faq-grid {
+    display: grid;
+    gap: 3rem;
+  }
+  @media (min-width: 60rem) {
+    .faq-grid {
+      grid-template-columns: 0.8fr 1.2fr;
+      align-items: start;
+    }
+    .faq-intro {
+      position: sticky;
+      top: calc(var(--header-h) + 2rem);
+    }
+  }
+  .faq-intro .btn {
+    margin-top: 1.75rem;
+  }
+  .faq-list {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .faq {
+    border-radius: var(--r-m);
+    background: var(--cream);
+    transition: background-color 200ms ease;
+  }
+  .faq[open] {
+    background: var(--blush);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.2rem 1.4rem;
+    font-weight: 600;
+    font-size: 1.0625rem;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+    cursor: pointer;
+    list-style: none;
+    border-radius: var(--r-m);
+    touch-action: manipulation;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:active {
+    opacity: 0.75;
+  }
+  .faq-toggle {
+    position: relative;
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: #fff;
+  }
+  .faq-toggle::before,
+  .faq-toggle::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0.7rem;
+    height: 2px;
+    margin: -1px 0 0 -0.35rem;
+    border-radius: 2px;
+    background: var(--wine);
+    transition: transform var(--spring-dur) var(--spring);
+  }
+  .faq-toggle::after {
+    transform: rotate(90deg);
+  }
+  .faq[open] .faq-toggle::after {
+    transform: rotate(0deg);
+  }
+  .faq p {
+    padding: 0 1.4rem 1.3rem;
+    color: rgb(43 32 35 / 0.78);
+    text-wrap: pretty;
+  }
+  /* Smooth, interruptible open/close where supported */
+  .faq::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size var(--spring-dur) var(--spring),
+      content-visibility var(--spring-dur) allow-discrete;
+  }
+  .faq[open]::details-content {
+    block-size: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .faq::details-content {
+      transition: none;
+    }
+  }
+</style>

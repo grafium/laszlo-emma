@@ -1,0 +1,53 @@
+---
+import Icon from './Icon.astro';
+import { contact } from '../data/site';
+---
+
+<section class="cta" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-card" data-reveal>
+      <div class="cta-copy">
+        <p class="eyebrow">Kezdjük az első lépéssel</p>
+        <h2 id="cta-title" class="h2">Beszéljünk az otthonáról, <span class="serif">kötelezettség nélkül.</span></h2>
+        <p class="lead">
+          Az első konzultáció és az értékesítési stratégia elkészítése díjtalan. Egy beszélgetés után pontosan látni
+          fogja, mennyit ér az ingatlana, és milyen úton juthat el a legjobb eredményig.
+        </p>
+      </div>
+      <div class="btn-row">
+        <a class="btn" href={contact.phoneHref}><Icon name="phone" /><span class="tabular">{contact.phone}</span></a>
+        <a class="btn btn-secondary" href="/kapcsolat">Üzenetet küldök</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    padding-block: var(--section);
+  }
+  .cta-card {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    gap: 2rem;
+    padding: clamp(2rem, 6vw, 5rem);
+    border-radius: var(--r-xl);
+    background:
+      radial-gradient(70% 90% at 100% 0%, rgb(255 255 255 / 0.65), transparent 60%),
+      radial-gradient(60% 80% at 0% 100%, rgb(229 174 176 / 0.55), transparent 65%),
+      var(--blush);
+  }
+  .cta-copy {
+    max-width: 44rem;
+  }
+  .cta-copy > * + * {
+    margin-top: 1rem;
+  }
+  .cta .serif {
+    color: var(--wine);
+  }
+  .cta .lead {
+    color: rgb(43 32 35 / 0.75);
+  }
+</style>

@@ -1,0 +1,86 @@
+---
+// Icons from Phosphor (phosphoricons.com, MIT licence): one designed family on a 256 grid,
+// regular weight. Stars and the quote mark use the filled weight.
+import phone from '@phosphor-icons/core/regular/phone.svg?raw';
+import mail from '@phosphor-icons/core/regular/envelope-simple.svg?raw';
+import pin from '@phosphor-icons/core/regular/map-pin.svg?raw';
+import clock from '@phosphor-icons/core/regular/clock.svg?raw';
+import caretLeft from '@phosphor-icons/core/regular/caret-left.svg?raw';
+import caretRight from '@phosphor-icons/core/regular/caret-right.svg?raw';
+import arrow from '@phosphor-icons/core/regular/arrow-right.svg?raw';
+import star from '@phosphor-icons/core/fill/star-fill.svg?raw';
+import award from '@phosphor-icons/core/regular/medal.svg?raw';
+import compass from '@phosphor-icons/core/regular/compass.svg?raw';
+import chart from '@phosphor-icons/core/regular/chart-line-up.svg?raw';
+import camera from '@phosphor-icons/core/regular/camera.svg?raw';
+import social from '@phosphor-icons/core/regular/megaphone-simple.svg?raw';
+import filter from '@phosphor-icons/core/regular/funnel.svg?raw';
+import doc from '@phosphor-icons/core/regular/file-text.svg?raw';
+import network from '@phosphor-icons/core/regular/users-three.svg?raw';
+import handshake from '@phosphor-icons/core/regular/handshake.svg?raw';
+import home from '@phosphor-icons/core/regular/house.svg?raw';
+import bank from '@phosphor-icons/core/regular/bank.svg?raw';
+import sparkle from '@phosphor-icons/core/regular/sparkle.svg?raw';
+import heart from '@phosphor-icons/core/regular/heart.svg?raw';
+import bolt from '@phosphor-icons/core/regular/lightning.svg?raw';
+import eye from '@phosphor-icons/core/regular/eye.svg?raw';
+import quote from '@phosphor-icons/core/fill/quotes-fill.svg?raw';
+import { siFacebook, siInstagram } from 'simple-icons';
+
+// Keep only the shapes inside a Phosphor file's <svg>.
+const shapes = (svg: string) => svg.replace(/^\s*<svg[^>]*>|<\/svg>\s*$/g, '');
+
+// Brand marks (Simple Icons, CC0) are drawn on a 24 grid: scale them onto the 256 grid and a
+// little smaller, so they sit at the same visual weight as the other icons.
+const brand = (d: string) => `<path d="${d}" transform="translate(25.6 25.6) scale(8.5333)"/>`;
+
+const paths = {
+  phone: shapes(phone),
+  mail: shapes(mail),
+  facebook: brand(siFacebook.path),
+  instagram: brand(siInstagram.path),
+  pin: shapes(pin),
+  clock: shapes(clock),
+  'chevron-left': shapes(caretLeft),
+  'chevron-right': shapes(caretRight),
+  arrow: shapes(arrow),
+  star: shapes(star),
+  award: shapes(award),
+  compass: shapes(compass),
+  chart: shapes(chart),
+  camera: shapes(camera),
+  social: shapes(social),
+  filter: shapes(filter),
+  doc: shapes(doc),
+  network: shapes(network),
+  handshake: shapes(handshake),
+  home: shapes(home),
+  bank: shapes(bank),
+  sparkle: shapes(sparkle),
+  heart: shapes(heart),
+  bolt: shapes(bolt),
+  eye: shapes(eye),
+  quote: shapes(quote),
+};
+
+interface Props {
+  name: keyof typeof paths;
+  size?: number | string;
+  class?: string;
+  label?: string;
+}
+
+const { name, size = 24, class: className, label } = Astro.props;
+---
+
+<svg
+  class={className}
+  width={size}
+  height={size}
+  viewBox="0 0 256 256"
+  fill="currentColor"
+  aria-hidden={label ? undefined : 'true'}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  set:html={paths[name]}
+/>

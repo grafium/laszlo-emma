@@ -1,0 +1,291 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Visual from '../components/Visual.astro';
+import Stats from '../components/Stats.astro';
+import QuoteBand from '../components/QuoteBand.astro';
+import NetworkSection from '../components/NetworkSection.astro';
+import { contact } from '../data/site';
+import emma from '../assets/emma.jpg';
+import livingWindow from '../assets/photos/living-window.jpg';
+import parliamentDusk from '../assets/photos/danube-parliament-dusk.jpg';
+
+const values = [
+  {
+    icon: 'eye',
+    title: 'Precizitás',
+    text: 'Pontos árazás, pontos dokumentáció, pontos válaszok. Ügyfeleim visszajelzéseiben ez az egyik leggyakrabban visszatérő szó, és ez nem véletlen.',
+  },
+  {
+    icon: 'heart',
+    title: 'Szoros, emberi kapcsolat',
+    text: 'Végig elérhető vagyok, és minden fontos fejleményről azonnal tájékoztatom. Nem egy ügyszám lesz nálam, hanem partner.',
+  },
+  {
+    icon: 'bolt',
+    title: 'Gyorsaság és eredmény',
+    text: 'A jól felépített stratégiának köszönhetően az általam értékesített ingatlanok jellemzően 60 napon belül gazdára találnak.',
+  },
+  {
+    icon: 'sparkle',
+    title: 'Őszinteség és átláthatóság',
+    text: 'Reális képet adok a piacról, akkor is, ha az nem kényelmes. Hosszú távon csak az őszinteség épít valódi bizalmat.',
+  },
+] as const;
+
+const learning = [
+  'Ingatlanpiaci összehasonlító elemzés készítése',
+  'Energetikai tanúsítvány előkészítése',
+  'Általános otthontanácsadó',
+  'Önismeret',
+  'Otthon Centrum Milliomosok díj',
+];
+---
+
+<BaseLayout
+  title="Rólam | László Emma, otthonszakértő"
+  share="Precizitás, empátia és kitartás: így segítek eladni az otthonát."
+  description="Ismerje meg László Emmát, az Otthon Centrum Marina parti otthonszakértőjét: 6 év tapasztalat, 2 milliárd Ft+ értékesítés, Milliomosok díj, precizitás és szoros ügyfélkapcsolat."
+>
+  <PageHero
+    eyebrow="Rólam"
+    lead="László Emma vagyok, az Otthon Centrum otthonszakértője. Abban segítek, hogy az ingatlana a lehető legjobb áron, a lehető legrövidebb idő alatt, stresszmentesen találjon új gazdára."
+  >
+    <Fragment slot="title">Precizitás, empátia és <span class="serif">kitartás</span>. Ez vagyok én.</Fragment>
+    <div class="btn-row">
+      <a class="btn" href={contact.phoneHref}><Icon name="phone" />Hívjon most</a>
+      <a class="btn btn-secondary" href="/tortenetem">A történetem</a>
+    </div>
+    <p class="rating-line">
+      <span class="rating-badge tabular"><Icon name="star" size={16} />9.3/10</span>
+      átlagos ügyfélértékelés az Otthon Centrumnál
+    </p>
+    <Visual
+      slot="aside"
+      ratio="4 / 5"
+      image={emma}
+      focus="54% 50%"
+      sizes="(min-width: 60rem) 31rem, 92vw"
+      label="László Emma portréja"
+      eager
+    />
+  </PageHero>
+
+  <!-- ============ Kicsoda ============ -->
+  <section class="section" aria-labelledby="who-title">
+    <div class="container split">
+      <div class="stack" data-reveal>
+        <p class="eyebrow">Kicsoda László Emma?</p>
+        <h2 id="who-title" class="h2">Fiatal energia, <span class="serif">érett szakértelem</span></h2>
+        <p class="body">
+          Hat éve dolgozom az ingatlanszakmában, és ez idő alatt több mint 2 milliárd forint értékben értékesítettem
+          ingatlanokat. Munkám elismeréseként az Otthon Centrum Milliomosok díjazottja lettem, fiatal korom ellenére
+          olyan tapasztalattal, amelyet csak a terepen, nap mint nap lehet megszerezni.
+        </p>
+        <p class="body">
+          Elsősorban használt és újszerű ingatlanok értékesítésével foglalkozom. Fő fókuszom a <strong
+            >XIII. kerület és a Marina Part</strong
+          >, ahol nemcsak dolgozom, hanem élek is, és tagja vagyok a Marina Part közösségének. Ennél közelebbről nem is
+          ismerhetném a környéket és az itteni vevők elvárásait.
+        </p>
+        <p class="body">
+          Hiszem, hogy egy ingatlan eladása több puszta üzletnél: egy életszakasz lezárása és egy új kezdete. Ezért
+          ügyfeleimet nem tranzakcióként, hanem partnerként kezelem: figyelek rájuk, és határozottan képviselem az
+          érdekeiket.
+        </p>
+        <p class="signature">
+          <span class="serif">Emma</span>
+          <small>László Emma · Otthonszakértő</small>
+        </p>
+      </div>
+      <div class="who-visual" data-reveal style="--i:1">
+        <Visual
+          image={livingWindow}
+          focus="50% 60%"
+          label="Magas ablakos, parkettás szoba egy budapesti lakásban"
+          ratio="4 / 5"
+        />
+        <div class="award-card">
+          <span class="award-icon" data-pop><Icon name="award" /></span>
+          <span><small>Elismerés</small><strong>Otthon Centrum Milliomosok díjazott</strong></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Értékek ============ -->
+  <section class="section section-tint" aria-labelledby="values-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Amiben hiszek</p>
+        <h2 id="values-title" class="h2">Négy érték, amely minden megbízásomat meghatározza</h2>
+      </div>
+      <ul class="values" role="list">
+        {
+          values.map((v, i) => (
+            <li class="card value" data-reveal style={`--i:${i}`}>
+              <span class="value-icon" data-pop>
+                <Icon name={v.icon} />
+              </span>
+              <h3 class="h3">{v.title}</h3>
+              <p class="body">{v.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <QuoteBand
+    quote="Az empátia és a határozottság nem zárják ki egymást. Megértem az ügyfeleimet, az érdekeiket pedig rendíthetetlenül képviselem."
+    label="Az Országház és a Duna alkonyatkor, Budapesten"
+    image={parliamentDusk}
+    focus="50% 45%"
+  />
+
+  <Stats title="Amit a számok elárulnak" />
+
+  <!-- ============ Fejlődés ============ -->
+  <section class="section" aria-labelledby="learn-title">
+    <div class="container split">
+      <div class="stack" data-reveal>
+        <p class="eyebrow">Folyamatos fejlődés</p>
+        <h2 id="learn-title" class="h2">Tudás, amelyre építhet</h2>
+        <p class="body">
+          Az ingatlanpiac folyamatosan változik, és én is vele fejlődöm. Az Otthon Centrum képzési rendszerében
+          rendszeresen bővítem a tudásomat, hogy mindig a legfrissebb módszerekkel dolgozhassak az Ön sikeréért.
+        </p>
+      </div>
+      <ul class="learn-list" role="list" data-reveal style="--i:1">
+        {
+          learning.map((l, i) => (
+            <li>
+              <span class="num-badge">{String(i + 1).padStart(2, '0')}</span>
+              <span>{l}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <div class="section-tint">
+    <NetworkSection />
+  </div>
+</BaseLayout>
+
+<style>
+  .rating-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1.75rem;
+    color: var(--text-2);
+    font-size: 0.9375rem;
+  }
+  .rating-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: var(--blush);
+    color: var(--wine);
+    font-weight: 700;
+  }
+  .rating-badge :global(svg) {
+    fill: currentColor;
+  }
+  .signature {
+    display: grid;
+    margin-top: 2rem !important;
+  }
+  .signature .serif {
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--wine);
+  }
+  .signature small {
+    margin-top: 0.4rem;
+    color: var(--text-3);
+    font-size: 0.875rem;
+  }
+  .who-visual {
+    position: relative;
+    max-width: 30rem;
+    width: 100%;
+    margin-inline: auto;
+  }
+  .award-card {
+    position: absolute;
+    left: -1rem;
+    bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    max-width: 17rem;
+    padding: 0.9rem 1.1rem 0.9rem 0.9rem;
+    border-radius: 1.25rem;
+    background: rgb(255 250 247 / 0.86);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    box-shadow: var(--shadow-2);
+    line-height: 1.25;
+  }
+  .award-card small {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-3);
+  }
+  .award-card strong {
+    font-weight: 650;
+    font-size: 0.9375rem;
+  }
+  .award-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--wine);
+    color: var(--blush);
+  }
+  .values {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 44rem) {
+    .values {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .value > * + * {
+    margin-top: 0.75rem;
+  }
+  .value-icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 1.25rem;
+    border-radius: 1rem;
+    background: var(--blush);
+    color: var(--wine);
+  }
+  .learn-list {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .learn-list li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--r-m);
+    background: var(--cream);
+    font-weight: 550;
+  }
+</style>

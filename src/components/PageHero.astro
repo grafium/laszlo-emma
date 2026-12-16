@@ -1,0 +1,69 @@
+---
+/**
+ * Subpage hero: copy on the left, art on the right.
+ * Slots: "title" (h1 content), default (actions / extras), "aside" (visual).
+ */
+interface Props {
+  eyebrow: string;
+  lead: string;
+}
+const { eyebrow, lead } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow" data-enter>{eyebrow}</p>
+      <h1 class="display" data-enter style="--i:1"><slot name="title" /></h1>
+      <p class="lead" data-enter style="--i:2">{lead}</p>
+      <div class="hero-extra" data-enter style="--i:3"><slot /></div>
+    </div>
+    <div class="hero-aside" data-enter style="--i:2">
+      <slot name="aside" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    padding-top: calc(var(--header-h) + clamp(2.5rem, 7vw, 5.5rem));
+    padding-bottom: clamp(3.5rem, 8vw, 6.5rem);
+    background:
+      radial-gradient(60% 70% at 100% 0%, rgb(252 228 216 / 0.9), transparent 70%),
+      radial-gradient(50% 50% at 0% 10%, rgb(253 240 232 / 0.9), transparent 70%),
+      var(--paper);
+  }
+  .hero-grid {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: center;
+  }
+  @media (min-width: 60rem) {
+    .hero-grid {
+      grid-template-columns: 1.15fr 0.85fr;
+    }
+  }
+  /* Stacked (phones, tablets): the image stays a portrait, not a full screen */
+  @media (max-width: 59.99rem) {
+    .hero-aside {
+      width: 100%;
+      max-width: 28rem;
+      margin-inline: auto;
+    }
+  }
+  .hero-copy > * + * {
+    margin-top: 1.25rem;
+  }
+  .hero-copy .lead {
+    max-width: 38rem;
+  }
+  .hero-extra:empty {
+    display: none;
+  }
+  .hero-extra {
+    margin-top: 2rem;
+  }
+  .display :global(.serif) {
+    color: var(--wine);
+  }
+</style>

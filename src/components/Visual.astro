@@ -1,0 +1,80 @@
+---
+/**
+ * A photo in a rounded, fixed-ratio frame, optimised to AVIF/WebP at build time.
+ */
+import type { ImageMetadata } from 'astro';
+import { Picture } from 'astro:assets';
+
+interface Props {
+  image: ImageMetadata;
+  label: string;
+  /** Frame shape, e.g. "4 / 3". */
+  ratio: string;
+  /** CSS object-position, e.g. "50% 20%". */
+  focus?: string;
+  /** Rendered width of the frame. */
+  sizes?: string;
+  class?: string;
+  eager?: boolean;
+  /** Cut the files to the frame's shape. Off where CSS changes the frame's shape. */
+  crop?: boolean;
+}
+
+const {
+  image,
+  label,
+  ratio,
+  focus = '50% 50%',
+  sizes = '(min-width: 60rem) 36rem, 92vw',
+  class: className,
+  eager = false,
+  crop = true,
+} = Astro.props;
+
+// The files are cut to the frame's shape around the focus point (src/image-service.ts), so
+// they hold only what the frame shows. Without a fixed frame (crop={false}) the whole photo is kept.
+const [rw, rh] = ratio.split('/').map(Number);
+const frame = rw / rh;
+const fullWidth = !crop ? image.width : Math.round(Math.min(image.width, image.height * frame));
+
+// Fine steps, so every screen gets a file close to what it shows.
+const ladder = [400, 560, 720, 880, 1080, 1320, 1600, 2000];
+const maxWidth = Math.min(fullWidth, 2000);
+const widths = [...ladder.filter((w) => w < maxWidth), maxWidth];
+const cut = crop ? { width: maxWidth, height: Math.round(maxWidth / frame), fit: 'cover' as const, position: focus } : {};
+---
+
+<figure class:list={['v', className]} style={`aspect-ratio:${ratio}`}>
+  <Picture
+    src={image}
+    alt={label}
+    {...cut}
+    formats={['avif', 'webp']}
+    widths={widths}
+    sizes={sizes}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    decoding="async"
+    style={`object-position:${focus}`}
+  />
+  <slot />
+</figure>
+
+<style>
+  .v {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--r-xl);
+    background: var(--blush);
+    isolation: isolate;
+    box-shadow: var(--shadow-2);
+  }
+  .v > picture,
+  .v > picture :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>
