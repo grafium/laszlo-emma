@@ -1,0 +1,535 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+import panoramaImg from '../assets/images/budapest-duna-panorama.jpg';
+
+const socials = Object.entries(site.social).filter(([, url]) => url);
+---
+
+<BaseLayout
+  title="Kapcsolat"
+  description="Lépjen kapcsolatba László Emmával: +36 70 454 1389, Laszlo.Emma@oc.hu. Otthon Centrum Marina parti iroda, 1138 Budapest, Úszódaru utca 3. Ingyenes konzultáció."
+>
+  <PageHero
+    eyebrow="Kapcsolat"
+    title={'Beszéljünk az <em class="accent">otthonáról</em>'}
+    lead="Hívjon, írjon, vagy látogasson meg a Marina parti irodában. Az első konzultáció díjmentes, és már az első beszélgetés után tisztábban fogja látni a lehetőségeit."
+    image={panoramaImg}
+    imageAlt="Budapest panorámája a Parlamenttel és a Dunával"
+    badge={{ value: 'Díjmentes', label: 'első konzultáció és értékesítési stratégia' }}
+  >
+    <div class="btn-row">
+      <a href={site.phoneHref} class="btn"><Icon name="phone" /> {site.phone}</a>
+      <a href="#uzenet" class="btn btn-ghost">Üzenetet írok <Icon name="arrow" class="arrow" /></a>
+    </div>
+  </PageHero>
+
+  <!-- Elérhetőségek -->
+  <section class="section-sm contact-cards-wrap">
+    <div class="container contact-cards" data-stagger>
+      <a href={site.phoneHref} class="c-card primary">
+        <span class="c-icon"><Icon name="phone" /></span>
+        <small>Telefon</small>
+        <strong>{site.phone}</strong>
+        <span class="c-cta">Hívás indítása <Icon name="arrow" /></span>
+      </a>
+      <a href={`mailto:${site.email}`} class="c-card">
+        <span class="c-icon"><Icon name="mail" /></span>
+        <small>E-mail</small>
+        <strong>{site.email}</strong>
+        <span class="c-cta">Levél írása <Icon name="arrow" /></span>
+      </a>
+      <a href={site.office.mapsUrl} target="_blank" rel="noopener" class="c-card">
+        <span class="c-icon"><Icon name="pin" /></span>
+        <small>Iroda</small>
+        <strong>{site.office.city}</strong>
+        <span class="c-sub">{site.office.street}</span>
+        <span class="c-cta">Útvonaltervezés <Icon name="arrow" /></span>
+      </a>
+      <div class="c-card">
+        <span class="c-icon"><Icon name="clock" /></span>
+        <small>Nyitvatartás</small>
+        <strong>{site.office.hours}</strong>
+        <span class="c-sub">Otthon Centrum, Marina parti iroda</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Űrlap + térkép -->
+  <section class="section" id="uzenet">
+    <div class="container grid-2 form-grid">
+      <div>
+        <span class="eyebrow" data-reveal="left">Üzenet</span>
+        <h2 class="split-words">Írjon nekem, <em class="accent">és visszahívom</em></h2>
+        <p class="lead" data-reveal="up" style="--d:200">
+          Röviden írja le, miben segíthetek. Az üzenet elküldésekor megnyílik a levelezőprogramja a kitöltött adatokkal.
+        </p>
+
+        <form class="contact-form" id="contact-form" data-reveal="up" style="--d:300" novalidate>
+          <div class="field-row">
+            <label class="field">
+              <input type="text" name="name" required autocomplete="name" placeholder=" " />
+              <span>Név *</span>
+            </label>
+            <label class="field">
+              <input type="tel" name="phone" required autocomplete="tel" placeholder=" " />
+              <span>Telefonszám *</span>
+            </label>
+          </div>
+          <label class="field">
+            <input type="email" name="email" autocomplete="email" placeholder=" " />
+            <span>E-mail cím</span>
+          </label>
+
+          <fieldset class="topics">
+            <legend>Miben segíthetek?</legend>
+            <label><input type="radio" name="topic" value="Ingatlant szeretnék eladni" checked /><span>Eladnék</span></label>
+            <label><input type="radio" name="topic" value="Ingatlant szeretnék vásárolni" /><span>Vásárolnék</span></label>
+            <label><input type="radio" name="topic" value="Ingyenes értékbecslést kérek" /><span>Értékbecslés</span></label>
+            <label><input type="radio" name="topic" value="Egyéb kérdés" /><span>Egyéb</span></label>
+          </fieldset>
+
+          <label class="field">
+            <textarea name="message" rows="5" placeholder=" "></textarea>
+            <span>Üzenet (pl. az ingatlan címe, mérete, elképzelései)</span>
+          </label>
+
+          <label class="consent">
+            <input type="checkbox" name="consent" required />
+            <span>Hozzájárulok, hogy adataimat a kapcsolatfelvétel céljából kezeljék. *</span>
+          </label>
+
+          <button type="submit" class="btn submit"><Icon name="mail" /> Üzenet küldése</button>
+          <p class="form-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="map-col" data-reveal="right" style="--d:200">
+        <div class="map-frame">
+          <iframe
+            src={site.office.mapsEmbed}
+            title="Az Otthon Centrum Marina parti iroda térképen"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div class="office-card">
+          <span class="eyebrow">Személyes találkozó</span>
+          <h3>{site.office.name}</h3>
+          <p>{site.office.city}<br />{site.office.street}</p>
+          <p class="hours"><Icon name="clock" /> {site.office.hours}</p>
+          {
+            socials.length > 0 && (
+              <div class="socials">
+                {socials.map(([key, url]) => (
+                  <a href={url} target="_blank" rel="noopener" aria-label={key}>
+                    <Icon name={key} />
+                  </a>
+                ))}
+              </div>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-cards-wrap {
+    margin-top: -1rem;
+  }
+  .contact-cards {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .contact-cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1100px) {
+    .contact-cards {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .c-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 2rem 1.75rem;
+    border-radius: var(--radius-lg);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+    border: 0;
+    overflow: hidden;
+    transition:
+      translate 0.6s var(--ease-out),
+      box-shadow 0.6s;
+  }
+  a.c-card:hover {
+    translate: 0 -8px;
+    box-shadow: var(--shadow);
+  }
+  .c-card.primary {
+    background: var(--grad-rose);
+    color: #fff;
+    border: 0;
+  }
+  .c-card small {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--rose-600);
+  }
+  .c-card.primary small {
+    color: var(--gold-200);
+  }
+  .c-card strong {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 1.3rem;
+    line-height: 1.3;
+    color: var(--ink);
+    word-break: break-word;
+  }
+  .c-card.primary strong {
+    color: #fff;
+    font-size: 1.55rem;
+  }
+  .c-sub {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .c-icon {
+    display: grid;
+    place-items: center;
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: 50%;
+    background: var(--rose-100);
+    color: var(--rose-600);
+    margin-bottom: 1rem;
+  }
+  .c-card.primary .c-icon {
+    background: var(--grad-gold);
+    color: var(--plum-950);
+    animation: pulse-soft 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse-soft {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgb(217 187 125 / 0.6);
+    }
+    50% {
+      box-shadow: 0 0 0 12px rgb(217 187 125 / 0);
+    }
+  }
+  .c-icon :global(svg) {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+  .c-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--rose-600);
+  }
+  .c-card.primary .c-cta {
+    color: #fff;
+  }
+  .c-cta :global(svg) {
+    width: 1rem;
+    height: 1rem;
+    transition: transform 0.4s var(--ease-out);
+  }
+  .c-card:hover .c-cta :global(svg) {
+    transform: translateX(5px);
+  }
+
+  /* ---------- Űrlap ---------- */
+  .form-grid {
+    align-items: start;
+  }
+  .contact-form {
+    display: grid;
+    gap: 1.1rem;
+    margin-top: 1rem;
+  }
+  .field-row {
+    display: grid;
+    gap: 1.1rem;
+  }
+  @media (min-width: 600px) {
+    .field-row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .field {
+    position: relative;
+    display: block;
+  }
+  .field input,
+  .field textarea {
+    width: 100%;
+    padding: 1.45rem 1.2rem 0.6rem;
+    border: 1.5px solid rgb(35 26 41 / 0.14);
+    border-radius: 14px;
+    background: #fff;
+    font: inherit;
+    color: var(--ink);
+    resize: vertical;
+    transition:
+      border-color 0.3s,
+      box-shadow 0.3s;
+  }
+  .field input:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--rose-600);
+    box-shadow: 0 0 0 4px rgb(158 58 98 / 0.12);
+  }
+  .field span {
+    position: absolute;
+    left: 1.2rem;
+    top: 1.05rem;
+    color: var(--muted);
+    pointer-events: none;
+    transform-origin: left top;
+    transition:
+      transform 0.35s var(--ease-out),
+      color 0.3s;
+  }
+  .field input:focus + span,
+  .field input:not(:placeholder-shown) + span,
+  .field textarea:focus + span,
+  .field textarea:not(:placeholder-shown) + span {
+    transform: translateY(-0.6rem) scale(0.74);
+    color: var(--rose-600);
+  }
+  .field.invalid input {
+    border-color: #c0392b;
+    animation: shake 0.45s;
+  }
+  @keyframes shake {
+    20%,
+    60% {
+      transform: translateX(-6px);
+    }
+    40%,
+    80% {
+      transform: translateX(6px);
+    }
+  }
+
+  .topics {
+    border: 0;
+    padding: 0;
+    margin: 0.25rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .topics legend {
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.7rem;
+    font-size: 0.95rem;
+  }
+  .topics label {
+    cursor: pointer;
+  }
+  .topics input {
+    position: absolute;
+    opacity: 0;
+  }
+  .topics span {
+    display: inline-block;
+    padding: 0.6rem 1.15rem;
+    border-radius: 999px;
+    border: 1.5px solid transparent;
+    background: var(--cream);
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition:
+      background 0.35s,
+      color 0.35s,
+      border-color 0.35s,
+      transform 0.4s var(--ease-out);
+  }
+  .topics label:hover span {
+    transform: translateY(-2px);
+    border-color: var(--rose-500);
+  }
+  .topics input:checked + span {
+    background: var(--plum-900);
+    border-color: var(--plum-900);
+    color: #fff;
+  }
+  .topics input:focus-visible + span {
+    outline: 2px solid var(--gold-500);
+    outline-offset: 2px;
+  }
+
+  .consent {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    font-size: 0.88rem;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .consent input {
+    margin-top: 0.25rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--rose-600);
+    flex: none;
+  }
+  .consent.invalid span {
+    color: #c0392b;
+  }
+  .submit {
+    justify-self: start;
+    margin-top: 0.5rem;
+  }
+  .form-msg {
+    min-height: 1.5em;
+    margin: 0;
+    font-weight: 500;
+  }
+  .form-msg.ok {
+    color: #2e7d4f;
+  }
+  .form-msg.err {
+    color: #c0392b;
+  }
+
+  /* ---------- Térkép ---------- */
+  .map-col {
+    position: relative;
+  }
+  .map-frame {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    aspect-ratio: 4 / 4.2;
+    background: var(--sand);
+  }
+  .map-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    filter: grayscale(0.35) sepia(0.12);
+  }
+  .office-card {
+    position: relative;
+    margin: -5rem 1.25rem 0;
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    background: var(--grad-plum);
+    color: rgb(255 255 255 / 0.8);
+    box-shadow: var(--shadow-lg);
+  }
+  .office-card h3 {
+    color: #fff;
+    font-size: 1.35rem;
+  }
+  .office-card .hours {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--gold-200);
+    margin: 0;
+  }
+  .office-card .hours :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+  .socials {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+  }
+  .socials a {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgb(255 255 255 / 0.25);
+    transition:
+      background 0.4s,
+      transform 0.4s var(--ease-out);
+  }
+  .socials a:hover {
+    background: var(--grad-gold);
+    color: var(--plum-950);
+    transform: translateY(-3px);
+  }
+  .socials :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+</style>
+
+<script>
+  import { site } from '../data/site';
+
+  function initForm() {
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    if (!form || form.dataset.bound) return;
+    form.dataset.bound = '1';
+    const msg = form.querySelector<HTMLElement>('.form-msg')!;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get('name') ?? '').trim();
+      const phone = String(data.get('phone') ?? '').trim();
+      const consent = data.get('consent');
+
+      form.querySelectorAll('.invalid').forEach((el) => el.classList.remove('invalid'));
+      let ok = true;
+      if (!name) {
+        form.querySelector('input[name="name"]')?.closest('.field')?.classList.add('invalid');
+        ok = false;
+      }
+      if (!phone) {
+        form.querySelector('input[name="phone"]')?.closest('.field')?.classList.add('invalid');
+        ok = false;
+      }
+      if (!consent) {
+        form.querySelector('.consent')?.classList.add('invalid');
+        ok = false;
+      }
+      if (!ok) {
+        msg.textContent = 'Kérem, töltse ki a csillaggal jelölt mezőket.';
+        msg.className = 'form-msg err';
+        return;
+      }
+
+      const topic = String(data.get('topic') ?? '');
+      const body = [
+        `Név: ${name}`,
+        `Telefon: ${phone}`,
+        `E-mail: ${String(data.get('email') ?? '')}`,
+        `Téma: ${topic}`,
+        '',
+        String(data.get('message') ?? ''),
+      ].join('\n');
+      const href = `mailto:${site.email}?subject=${encodeURIComponent(`${topic}: ${name}`)}&body=${encodeURIComponent(body)}`;
+      window.location.href = href;
+      msg.textContent = 'Köszönöm! Megnyílt a levelezőprogramja, a küldés gombbal juttathatja el az üzenetet.';
+      msg.className = 'form-msg ok';
+    });
+  }
+  document.addEventListener('astro:page-load', initForm);
+</script>

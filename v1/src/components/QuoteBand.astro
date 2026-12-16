@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  quote: string;
+  author?: string;
+  image: ImageMetadata;
+  imageAlt: string;
+}
+const { quote, author = 'László Emma', image, imageAlt } = Astro.props;
+---
+
+<section class="quote-band">
+  <div class="qb-img parallax-img">
+    <Image src={image} alt={imageAlt} widths={[800, 1280, 1920]} sizes="100vw" />
+  </div>
+  <div class="qb-overlay"></div>
+  <div class="container-narrow qb-inner">
+    <span class="qb-icon" data-reveal="zoom"><Icon name="quote" /></span>
+    <blockquote class="split-words">{quote}</blockquote>
+    <div class="qb-author" data-reveal="up" style="--d:600">
+      <span class="ornament draw-line"></span>
+      <span>{author}</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .quote-band {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(6rem, 4rem + 8vw, 11rem);
+    text-align: center;
+    color: #fff;
+  }
+  .qb-img {
+    position: absolute;
+    inset: 0;
+  }
+  .qb-img :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .qb-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at center, rgb(31 19 39 / 0.65), rgb(21 13 26 / 0.92)),
+      linear-gradient(135deg, rgb(125 43 79 / 0.35), transparent);
+  }
+  .qb-inner {
+    position: relative;
+    z-index: 1;
+  }
+  .qb-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background: var(--grad-gold);
+    color: var(--plum-950);
+    margin-bottom: 2rem;
+  }
+  .qb-icon :global(svg) {
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: currentColor;
+    stroke: none;
+  }
+  blockquote {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.6rem, 1.1rem + 2.2vw, 2.8rem);
+    line-height: 1.35;
+    color: #fff;
+  }
+  .qb-author {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 1.5rem;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--gold-400);
+  }
+  .qb-author .ornament {
+    margin: 0 0 1rem;
+    transform-origin: center;
+  }
+</style>

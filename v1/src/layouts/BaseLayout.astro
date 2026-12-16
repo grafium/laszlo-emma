@@ -1,0 +1,202 @@
+---
+import '@fontsource-variable/cormorant-garamond/wght.css';
+import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+import '@fontsource-variable/jost/wght.css';
+import '@fontsource-variable/jost/wght-italic.css';
+import '../styles/global.css';
+
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CallButton from '../components/CallButton.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}, Otthonszakértő`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'RealEstateAgent',
+  name: `${site.name}, Otthonszakértő`,
+  telephone: site.phone,
+  email: site.email,
+  url: Astro.site?.toString(),
+  areaServed: ['Budapest XIII. kerület', 'Marina Part', 'Vizafogó', 'Angyalföld', 'Újlipótváros', 'Budapest'],
+  parentOrganization: { '@type': 'Organization', name: 'Otthon Centrum', url: 'https://www.oc.hu' },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Úszódaru utca 3., N lépcsőház, fszt. Üz-2.',
+    postalCode: '1138',
+    addressLocality: 'Budapest',
+    addressCountry: 'HU',
+  },
+  openingHours: 'Mo-Fr 09:00-18:00',
+  aggregateRating: { '@type': 'AggregateRating', ratingValue: site.rating, bestRating: '10', ratingCount: '11' },
+};
+---
+
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#1f1327" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="hu_HU" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <noscript>
+      <style>
+        [data-reveal],
+        [data-stagger] > *,
+        .split-words .w > span {
+          opacity: 1 !important;
+          transform: none !important;
+          filter: none !important;
+          clip-path: none !important;
+        }
+        [data-reveal]::after {
+          display: none !important;
+        }
+      </style>
+    </noscript>
+    <ClientRouter />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Ugrás a tartalomra</a>
+    <Header />
+    <main id="main" transition:name="main">
+      <slot />
+    </main>
+    <Footer />
+    <CallButton />
+
+    <script>
+      // ======= Animációs motor =======
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let observer: IntersectionObserver | undefined;
+
+      function splitWords(el: HTMLElement) {
+        if (el.dataset.split) return;
+        el.dataset.split = '1';
+        let wi = 0;
+        const walk = (node: Node) => {
+          [...node.childNodes].forEach((child) => {
+            if (child.nodeType === Node.TEXT_NODE) {
+              const parts = (child.textContent ?? '').split(/(\s+)/);
+              const frag = document.createDocumentFragment();
+              parts.forEach((p) => {
+                if (!p) return;
+                if (/^\s+$/.test(p)) {
+                  frag.appendChild(document.createTextNode(p));
+                } else {
+                  const w = document.createElement('span');
+                  w.className = 'w';
+                  const inner = document.createElement('span');
+                  inner.textContent = p;
+                  inner.style.setProperty('--wi', String(wi++));
+                  w.appendChild(inner);
+                  frag.appendChild(w);
+                }
+              });
+              child.replaceWith(frag);
+            } else if (child.nodeType === Node.ELEMENT_NODE && (child as HTMLElement).tagName !== 'BR') {
+              walk(child);
+            }
+          });
+        };
+        walk(el);
+      }
+
+      function animateCount(el: HTMLElement) {
+        const target = parseFloat(el.dataset.count ?? '0');
+        const decimals = parseInt(el.dataset.decimals ?? '0', 10);
+        const fmt = (n: number) => n.toLocaleString('hu-HU', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+        if (reduced) {
+          el.textContent = fmt(target);
+          return;
+        }
+        const duration = 2200;
+        const start = performance.now();
+        const tick = (now: number) => {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 4);
+          el.textContent = fmt(target * eased);
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+
+      function initAnimations() {
+        observer?.disconnect();
+
+        document.querySelectorAll<HTMLElement>('[data-stagger]').forEach((group) => {
+          [...group.children].forEach((child, i) => (child as HTMLElement).style.setProperty('--i', String(i)));
+        });
+        document.querySelectorAll<HTMLElement>('.split-words').forEach(splitWords);
+
+        const targets = document.querySelectorAll<HTMLElement>('[data-reveal], [data-stagger], .split-words, [data-count], .draw-line');
+
+        if (reduced || !('IntersectionObserver' in window)) {
+          targets.forEach((el) => {
+            el.classList.add('is-visible');
+            if (el.dataset.count) animateCount(el);
+          });
+          return;
+        }
+
+        observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const el = entry.target as HTMLElement;
+              el.classList.add('is-visible');
+              if (el.dataset.count && !el.dataset.counted) {
+                el.dataset.counted = '1';
+                animateCount(el);
+              }
+              observer?.unobserve(el);
+            });
+          },
+          { threshold: 0.15, rootMargin: '0px 0px -6% 0px' }
+        );
+        targets.forEach((el) => observer!.observe(el));
+      }
+
+      // Finom egér-követő 3D döntés a [data-tilt] elemeken
+      function initTilt() {
+        if (reduced || window.matchMedia('(hover: none)').matches) return;
+        document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((el) => {
+          if (el.dataset.tiltBound) return;
+          el.dataset.tiltBound = '1';
+          el.addEventListener('pointermove', (e) => {
+            const r = el.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - 0.5;
+            const y = (e.clientY - r.top) / r.height - 0.5;
+            el.style.transform = `perspective(1000px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg)`;
+          });
+          el.addEventListener('pointerleave', () => {
+            el.style.transform = '';
+          });
+        });
+      }
+
+      document.addEventListener('astro:page-load', () => {
+        initAnimations();
+        initTilt();
+      });
+    </script>
+  </body>
+</html>

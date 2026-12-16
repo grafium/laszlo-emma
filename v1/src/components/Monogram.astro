@@ -1,0 +1,113 @@
+---
+/*
+  LE monogram: teljes kör, benne az L és az E betű egy házat rajzol ki.
+  - az L függőleges szára a ház bal fala, a talpa a padló,
+    amely folytatólagosan átmegy az E alsó ágába
+  - az E gerince a ház közepén áll, ágai az ajtó/ablak ritmusát adják
+  - felettük a tetőív, a csúcs alatt egy aranypont (ablak / csillag)
+*/
+interface Props {
+  size?: number;
+  animate?: boolean;
+  class?: string;
+}
+const { size = 48, animate = true, class: className } = Astro.props;
+---
+
+<svg
+  class:list={['monogram', className, { animate }]}
+  viewBox="0 0 64 64"
+  width={size}
+  height={size}
+  role="img"
+  aria-label="LE monogram"
+>
+  <circle cx="32" cy="32" r="31" class="m-bg"></circle>
+  <circle cx="32" cy="32" r="27.6" class="m-ring" pathLength="1"></circle>
+  <g class="m-lines" transform="translate(0 1.6)">
+    <path class="m-roof" d="M13.5 29.5 32 15.2l18.5 14.3" pathLength="1"></path>
+    <path class="m-l" d="M19.6 28v18.2h25.6" pathLength="1"></path>
+    <path class="m-e" d="M33 46.2V31h12.2" pathLength="1"></path>
+    <path class="m-e2" d="M33 38.6h9" pathLength="1"></path>
+    <circle class="m-dot" cx="32" cy="23.6" r="1.9"></circle>
+  </g>
+</svg>
+
+<style>
+  .monogram {
+    display: block;
+    overflow: visible;
+  }
+  .m-bg {
+    fill: var(--plum-900);
+    transition: fill 0.6s;
+  }
+  .m-ring {
+    fill: none;
+    stroke: var(--gold-500);
+    stroke-width: 0.8;
+    opacity: 0.7;
+  }
+  .m-lines path {
+    fill: none;
+    stroke: var(--gold-400);
+    stroke-width: 2.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .m-roof {
+    stroke: var(--rose-300) !important;
+  }
+  .m-dot {
+    fill: var(--gold-400);
+  }
+
+  /* Kirajzolódó animáció betöltéskor */
+  .animate .m-ring,
+  .animate .m-lines path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: m-draw 1.4s var(--ease-out) forwards;
+  }
+  .animate .m-ring {
+    animation-duration: 2s;
+    animation-delay: 0.1s;
+  }
+  .animate .m-roof {
+    animation-delay: 0.35s;
+  }
+  .animate .m-l {
+    animation-delay: 0.6s;
+  }
+  .animate .m-e {
+    animation-delay: 0.85s;
+  }
+  .animate .m-e2 {
+    animation-delay: 1.05s;
+  }
+  .animate .m-dot {
+    transform-origin: 32px 23.6px;
+    animation: m-pop 0.7s var(--ease-out) 1.4s both;
+  }
+  @keyframes m-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes m-pop {
+    from {
+      transform: scale(0);
+    }
+    60% {
+      transform: scale(1.6);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate .m-ring,
+    .animate .m-lines path {
+      stroke-dashoffset: 0;
+      animation: none;
+    }
+  }
+</style>

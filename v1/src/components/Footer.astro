@@ -1,0 +1,227 @@
+---
+import { nav, site } from '../data/site';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+
+const year = new Date().getFullYear();
+const socials = Object.entries(site.social).filter(([, url]) => url);
+---
+
+<footer class="site-footer bg-dark">
+  <div class="glow rose" style="width:520px;height:520px;top:-200px;left:-180px"></div>
+  <div class="glow gold" style="width:380px;height:380px;bottom:-160px;right:-120px;opacity:.3"></div>
+
+  <div class="container footer-cta" data-reveal="up">
+    <div>
+      <span class="eyebrow">Kezdjük az első lépéssel</span>
+      <h2>Beszéljünk az otthonáról, <span class="accent">kötelezettség nélkül.</span></h2>
+      <p class="lead">
+        Az első konzultáció és az értékesítési stratégia elkészítése díjtalan. Egy beszélgetés után pontosan látni fogja, mennyit ér
+        az ingatlana, és milyen úton juthat el a legjobb eredményig.
+      </p>
+    </div>
+    <div class="btn-row">
+      <a href={site.phoneHref} class="btn btn-gold"><Icon name="phone" /> {site.phone}</a>
+      <a href="/kapcsolat" class="btn btn-ghost">Üzenetet küldök <Icon name="arrow" class="arrow" /></a>
+    </div>
+  </div>
+
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <Logo light />
+      <p>
+        Használt és újszerű ingatlanok értékesítése Budapesten, a XIII. kerület és a Marina Part szakértőjeként, az Otthon Centrum
+        hálózatának erejével.
+      </p>
+      {
+        socials.length > 0 && (
+          <div class="socials">
+            {socials.map(([key, url]) => (
+              <a href={url} target="_blank" rel="noopener" aria-label={key}>
+                <Icon name={key} />
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </div>
+
+    <div>
+      <h3 class="footer-title">Oldalak</h3>
+      <ul class="footer-links">
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="footer-title">Elérhetőség</h3>
+      <ul class="footer-contact">
+        <li><Icon name="phone" /><a href={site.phoneHref}>{site.phone}</a></li>
+        <li><Icon name="mail" /><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><Icon name="clock" /><span>{site.office.hours}</span></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="footer-title">Iroda</h3>
+      <ul class="footer-contact">
+        <li>
+          <Icon name="pin" />
+          <a href={site.office.mapsUrl} target="_blank" rel="noopener">
+            {site.office.name}<br />{site.office.city}<br />{site.office.street}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span>© {year} {site.name} · Otthonszakértő</span>
+    <span>Az <a href="https://www.oc.hu" target="_blank" rel="noopener">Otthon Centrum</a> hálózatának tagja</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    overflow: hidden;
+    padding-top: clamp(4rem, 3rem + 5vw, 7rem);
+  }
+  .site-footer > .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-cta {
+    display: grid;
+    gap: 2rem;
+    align-items: end;
+    padding-bottom: clamp(3rem, 2rem + 4vw, 5rem);
+  }
+  .footer-cta h2 {
+    max-width: 16ch;
+  }
+  @media (min-width: 960px) {
+    .footer-cta {
+      grid-template-columns: 1.4fr auto;
+    }
+  }
+
+  .footer-grid {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: clamp(3rem, 2rem + 3vw, 4.5rem);
+  }
+  @media (min-width: 720px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 1080px) {
+    .footer-grid {
+      grid-template-columns: 1.5fr 0.8fr 1fr 1.1fr;
+    }
+  }
+
+  .footer-brand p {
+    margin-top: 1.25rem;
+    max-width: 38ch;
+    font-size: 0.95rem;
+    color: rgb(255 255 255 / 0.62);
+  }
+
+  .footer-title {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--gold-400);
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+
+  .footer-links,
+  .footer-contact {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.7rem;
+    font-size: 0.95rem;
+  }
+  .footer-links a {
+    color: rgb(255 255 255 / 0.75);
+    display: inline-block;
+    transition:
+      color 0.3s,
+      transform 0.4s var(--ease-out);
+  }
+  .footer-links a:hover {
+    color: var(--gold-400);
+    transform: translateX(6px);
+  }
+
+  .footer-contact li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    color: rgb(255 255 255 / 0.75);
+  }
+  .footer-contact :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex: none;
+    margin-top: 0.3rem;
+    color: var(--gold-400);
+  }
+  .footer-contact a:hover {
+    color: var(--gold-400);
+  }
+
+  .socials {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+  .socials a {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    transition:
+      background 0.4s,
+      transform 0.4s var(--ease-out),
+      border-color 0.4s;
+  }
+  .socials a:hover {
+    background: var(--grad-gold);
+    color: var(--plum-950);
+    border-color: transparent;
+    transform: translateY(-4px) rotate(-6deg);
+  }
+  .socials :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block: 1.75rem 6.5rem;
+    font-size: 0.82rem;
+    color: rgb(255 255 255 / 0.5);
+  }
+  .footer-bottom a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (min-width: 720px) {
+    .footer-bottom {
+      padding-bottom: 1.75rem;
+      padding-right: 6rem;
+    }
+  }
+</style>

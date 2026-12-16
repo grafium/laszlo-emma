@@ -1,0 +1,105 @@
+---
+import { stats } from '../data/site';
+
+interface Props {
+  light?: boolean;
+}
+const { light = false } = Astro.props;
+---
+
+<div class:list={['stats', { light }]} data-stagger>
+  {
+    stats.map((s) => (
+      <div class="stat">
+        <div class="stat-value">
+          {s.prefix && <span class="affix">{s.prefix}</span>}
+          <span data-count={s.value} data-decimals={s.decimals}>
+            0
+          </span>
+          <span class="affix">{s.suffix}</span>
+        </div>
+        <div class="stat-label">{s.label}</div>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
+    border-radius: var(--radius-lg);
+  }
+  @media (min-width: 900px) {
+    .stats {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .stat {
+    position: relative;
+    padding: clamp(1.5rem, 1rem + 2vw, 2.5rem) clamp(1.1rem, 0.8rem + 1vw, 2rem);
+    background: rgb(255 255 255 / 0.04);
+    border-radius: var(--radius-lg);
+    transition: background 0.5s;
+    overflow: hidden;
+  }
+  .stat::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 100%;
+    background: var(--grad-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.7s var(--ease-out);
+  }
+  .stat:hover {
+    background: var(--plum-800);
+  }
+  .stat:hover::after {
+    transform: scaleX(1);
+  }
+  .stat-value {
+    font-family: var(--font-serif);
+    font-size: clamp(2.3rem, 1.55rem + 2.8vw, 3.9rem);
+    font-weight: 600;
+    font-variant-numeric: lining-nums;
+    line-height: 1;
+    color: #fff;
+    white-space: nowrap;
+  }
+  .stat-value .affix {
+    font-size: 0.45em;
+    color: var(--gold-400);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .stat-label {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    color: rgb(255 255 255 / 0.65);
+    line-height: 1.45;
+    max-width: 22ch;
+  }
+
+  .light .stat {
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+  .light .stat:hover {
+    background: var(--ivory);
+  }
+  .light .stat-value {
+    color: var(--ink);
+  }
+  .light .stat-value .affix {
+    color: var(--rose-600);
+  }
+  .light .stat-label {
+    color: var(--muted);
+  }
+</style>

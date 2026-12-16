@@ -1,0 +1,823 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import StatsBand from '../components/StatsBand.astro';
+import Testimonials from '../components/Testimonials.astro';
+import OcNetwork from '../components/OcNetwork.astro';
+import Monogram from '../components/Monogram.astro';
+import { site, credits } from '../data/site';
+
+import emma from '../assets/images/emma-portrait.jpg';
+import livingImg from '../assets/images/nappali-modern.jpg';
+import balconyImg from '../assets/images/erkely-kilatas.jpg';
+import marinaImg from '../assets/images/marina-part-lakopark.jpg';
+import socialImg from '../assets/images/social-media.jpg';
+
+const services = [
+  {
+    icon: 'compass',
+    title: 'Ingyenes konzultáció & stratégia',
+    text: 'Felmérjük céljait, ingatlana erősségeit és az aktuális piaci helyzetet. Ebből születik meg a személyre szabott értékesítési terv, díjmentesen.',
+  },
+  {
+    icon: 'chart',
+    title: 'Piaci értékelés & árazás',
+    text: 'Összehasonlító piaci elemzéssel határozzuk meg azt az árat, amely vonzza a vevőket, és mégsem hagy pénzt az asztalon.',
+  },
+  {
+    icon: 'camera',
+    title: 'Prémium megjelenés',
+    text: 'Igényes fotók, pontos és érzelmekre ható leírás, kiemelt hirdetés. Az első benyomás dönt, ezért gondoskodom róla, hogy az Öné kitűnjön.',
+  },
+  {
+    icon: 'megaphone',
+    title: 'Közösségi média kampány',
+    text: 'Minden csatornán jelen vagyok, és ott is megmozgatom ingatlanát, ahol a vevők a mindennapjaikat töltik.',
+  },
+  {
+    icon: 'handshake',
+    title: 'Vevőszűrés & tárgyalás',
+    text: 'Csak komoly, felkészült érdeklődőkkel töltjük az idejét, a tárgyalóasztalnál pedig határozottan képviselem az érdekeit.',
+  },
+  {
+    icon: 'shield',
+    title: 'Teljes körű ügyintézés',
+    text: 'Jogi, pénzügyi és energetikai háttérrel kísérem a folyamatot az adásvételi szerződéstől egészen a kulcsátadásig.',
+  },
+];
+
+const steps = [
+  {
+    title: 'Ismerkedés & stratégia',
+    text: 'Díjmentes konzultáció, az ingatlan személyes felmérése, a céljai és az ütemterv rögzítése.',
+  },
+  {
+    title: 'Árazás & előkészítés',
+    text: 'Piaci összehasonlító elemzés, a dokumentumok rendezése és az energetikai tanúsítvány előkészítése.',
+  },
+  {
+    title: 'Marketing & bemutatás',
+    text: 'Profi hirdetés, közösségi média kampány, az OC hálózat és a partnerközvetítők bevonása, bejárások.',
+  },
+  {
+    title: 'Tárgyalás & lezárás',
+    text: 'Ajánlatok kezelése, tárgyalás, szerződéskötés, hitelügyintézési támogatás és kulcsátadás.',
+  },
+];
+
+const marquee = [
+  'Marina Part',
+  'Használt & újszerű ingatlanok',
+  'Ingyenes értékelés',
+  'Közösségi média marketing',
+  'Otthon Centrum hálózat',
+  'XIII. kerület',
+  'Precizitás',
+  'Bizalom',
+];
+---
+
+<BaseLayout
+  title="László Emma, Otthonszakértő | Ingatlaneladás Budapest, Marina Part"
+  description="László Emma, az Otthon Centrum otthonszakértője: használt és újszerű ingatlanok értékesítése Budapesten, a XIII. kerületben és a Marina Parton. 6 év tapasztalat, 2 milliárd Ft+ értékesítés, ingyenes konzultáció."
+>
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="glow rose" style="width:620px;height:620px;top:-220px;right:-140px;opacity:.35"></div>
+      <div class="glow gold" style="width:480px;height:480px;bottom:-200px;left:-160px;opacity:.35"></div>
+      <span class="hero-watermark">Emma</span>
+    </div>
+
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow" data-reveal="left">László Emma, otthonszakértő</span>
+        <h1 class="split-words">
+          Eladjuk az otthonát <em class="accent">gyorsan, okosan</em> és a legjobb áron.
+        </h1>
+        <p class="lead" data-reveal="up" style="--d:500">
+          Hat év tapasztalat, több mint 2 milliárd forintnyi sikeresen értékesített ingatlan és egy ígéret: az első beszélgetéstől
+          a kulcsátadásig személyesen kísérem végig. Precízen, átláthatóan, mindvégig az Ön érdekeit szem előtt tartva.
+        </p>
+        <div class="btn-row" data-reveal="up" style="--d:650">
+          <a href={site.phoneHref} class="btn"><Icon name="phone" /> Ingyenes konzultációt kérek</a>
+          <a href="/rolam" class="btn btn-ghost">Ismerjen meg <Icon name="arrow" class="arrow" /></a>
+        </div>
+
+        <dl class="hero-facts" data-stagger>
+          <div>
+            <dt><span data-count="2">0</span><small> Mrd Ft+</small></dt>
+            <dd>értékesített ingatlanérték</dd>
+          </div>
+          <div>
+            <dt><small>max. </small><span data-count="60">0</span><small> nap</small></dt>
+            <dd>jellemző értékesítési idő</dd>
+          </div>
+          <div>
+            <dt><span data-count="9.3" data-decimals="1">0</span><small> / 10</small></dt>
+            <dd>ügyfélértékelés</dd>
+          </div>
+        </dl>
+        <p class="hero-award" data-reveal="up" style="--d:900">
+          <Icon name="award" /> Otthon Centrum Milliomosok díjazott
+        </p>
+      </div>
+
+      <figure class="hero-portrait">
+        <div class="portrait-frame" data-reveal="mask" style="--d:200">
+          <Image
+            src={emma}
+            alt="László Emma, az Otthon Centrum otthonszakértője"
+            widths={[400, 640, 900]}
+            sizes="(min-width: 900px) 38vw, 88vw"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+        <figcaption data-reveal="up" style="--d:700">
+          <span class="pc-name">László Emma</span>
+          <span class="pc-role">Otthon Centrum, Marina parti iroda</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= MARQUEE ================= -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee">
+      <div class="marquee-track">
+        {
+          [...marquee, ...marquee].map((m) => (
+            <span class="mq-item">
+              {m} <Icon name="sparkles" />
+            </span>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= BEMUTATKOZÁS ================= -->
+  <section class="section" id="bemutatkozas">
+    <div class="container grid-2">
+      <div class="collage">
+        <div class="img-frame c-main parallax-img" data-reveal="mask" data-tilt>
+          <Image src={livingImg} alt="Elegáns, világos nappali modern bútorokkal" widths={[480, 800, 1100]} sizes="(min-width: 900px) 34vw, 80vw" />
+        </div>
+        <div class="img-frame c-small" data-reveal="zoom" style="--d:300">
+          <Image src={balconyImg} alt="Tágas erkély panorámás városi kilátással" widths={[360, 600]} sizes="(min-width: 900px) 20vw, 50vw" />
+        </div>
+      </div>
+
+      <div>
+        <span class="eyebrow" data-reveal="left">Bemutatkozás</span>
+        <h2 class="split-words">Nem egyszerűen eladom az ingatlanát. <em class="accent">Megtervezem a sikerét.</em></h2>
+        <p data-reveal="up" style="--d:200">
+          Az ingatlaneladás nem szerencsejáték. Pontos piaci elemzés, tudatos árazás, figyelemfelkeltő megjelenés és kitartó,
+          személyes jelenlét kell hozzá. Én ezt a négyet hozom, minden egyes megbízásnál.
+        </p>
+        <p data-reveal="up" style="--d:300">
+          Ügyfeleim leggyakrabban a <strong>precizitásomat</strong> és a <strong>szoros, folyamatos kapcsolattartást</strong>
+          emelik ki: gyorsan elérhető vagyok, és minden kérdésre pontos választ kapnak.
+        </p>
+        <ul class="checklist" data-stagger>
+          <li>Díjmentes első konzultáció és személyre szabott értékesítési stratégia</li>
+          <li>Valós piaci adatokon alapuló, összehasonlító értékelés</li>
+          <li>Jelenlét minden közösségi csatornán, ahol a vevők keresnek</li>
+          <li>Az Otthon Centrum országos hálózata és partnerprogramja</li>
+        </ul>
+        <a href="/rolam" class="link-arrow" data-reveal="up">Bővebben rólam <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SZÁMOK ================= -->
+  <section class="section bg-dark stats-section">
+    <div class="glow rose" style="width:520px;height:520px;top:-180px;right:-100px;opacity:.3"></div>
+    <div class="container">
+      <div class="section-head center">
+        <div class="seal" data-reveal="zoom" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="seal-ring">
+            <defs>
+              <path id="seal-path" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"></path>
+            </defs>
+            <text><textPath href="#seal-path" textLength="292" lengthAdjust="spacing">hat év · két milliárd forint felett · Milliomosok díj ·</textPath></text>
+          </svg>
+          <Monogram size={64} animate={false} class="seal-mono" />
+        </div>
+        <span class="eyebrow center" data-reveal="up">Eredmények</span>
+        <h2 class="split-words">Számok, amelyek <em class="accent">magukért beszélnek</em></h2>
+        <p class="lead" data-reveal="up" style="--d:200">
+          Fiatal korom ellenére hat éve dolgozom az ingatlanszakmában. Az eredményeim mögött tudatos munka, alázat és rengeteg
+          elégedett ügyfél áll.
+        </p>
+      </div>
+      <StatsBand />
+    </div>
+  </section>
+
+  <!-- ================= SZOLGÁLTATÁSOK ================= -->
+  <section class="section bg-blush">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-reveal="left">Szolgáltatások</span>
+        <h2 class="split-words">Minden, ami egy <em class="accent">sikeres eladáshoz</em> kell</h2>
+        <p class="lead" data-reveal="up" style="--d:200">
+          Az első konzultációtól a kulcsátadásig egy kézben tartom a folyamatot, hogy Önnek ne kelljen a részletek miatt
+          aggódnia.
+        </p>
+      </div>
+      <div class="services-grid" data-stagger>
+        {
+          services.map((s, i) => (
+            <article class="card service-card">
+              <span class="s-num">0{i + 1}</span>
+              <span class="icon-badge">
+                <Icon name={s.icon} />
+              </span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </article>
+          ))
+        }
+      </div>
+      <div class="center-cta" data-reveal="up">
+        <a href="/szolgaltatasok" class="btn">Összes szolgáltatás <Icon name="arrow" class="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MARINA PART ================= -->
+  <section class="marina">
+    <div class="marina-img parallax-img">
+      <Image src={marinaImg} alt="A Marina Part lakópark épületei a Duna-parton, Budapest XIII. kerületében" widths={[800, 1280, 1920]} sizes="100vw" />
+    </div>
+    <div class="marina-overlay"></div>
+    <div class="container marina-inner">
+      <div class="marina-card on-dark" data-reveal="up">
+        <span class="eyebrow">Fő fókuszom: Marina Part</span>
+        <h2 class="split-words">Itt élek. Itt dolgozom. <em class="accent">Itt vagyok otthon.</em></h2>
+        <p>
+          A Duna-parti Marina Part nemcsak a szakterületem, hanem az otthonom is. Ismerem az épületeit, a parti sétány hangulatát, a
+          lakók igényeit és a vevők elvárásait. A Marina Part közösségének tagjaként olyan helyismerettel és kapcsolati hálóval
+          dolgozom, amely közvetlenül az Ön eladásának sikerét szolgálja.
+        </p>
+        <div class="btn-row">
+          <a href="/szakteruletek" class="btn btn-gold">Szakterületeim <Icon name="arrow" class="arrow" /></a>
+        </div>
+        <p class="img-credit">
+          Fotó: <a href={credits.marinaLakopark.url} target="_blank" rel="noopener">{credits.marinaLakopark.author}</a>, {credits.marinaLakopark.license}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOLYAMAT ================= -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow center" data-reveal="up">A módszerem</span>
+        <h2 class="split-words">Átlátható folyamat, <em class="accent">kiszámítható eredmény</em></h2>
+        <p class="lead" data-reveal="up" style="--d:200">
+          Négy jól felépített lépés, amelynek köszönhetően az általam értékesített ingatlanok jellemzően 60 napon belül új
+          gazdára találnak.
+        </p>
+      </div>
+      <ol class="steps" data-stagger>
+        {
+          steps.map((s, i) => (
+            <li class="step">
+              <span class="step-num">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= VÉLEMÉNYEK ================= -->
+  <section class="section bg-dark testimonials-section">
+    <div class="glow gold" style="width:480px;height:480px;bottom:-200px;left:-120px;opacity:.22"></div>
+    <div class="container">
+      <div class="t-head">
+        <div class="section-head">
+          <span class="eyebrow" data-reveal="left">Ügyfeleim mondták</span>
+          <h2 class="split-words">A bizalom, amit <em class="accent">minden nap kiérdemlek</em></h2>
+        </div>
+        <div class="rating-big" data-reveal="zoom">
+          <strong><span data-count="9.3" data-decimals="1">0</span></strong>
+          <span>/ 10 átlagos értékelés<br />az Otthon Centrumnál</span>
+        </div>
+      </div>
+      <div data-reveal="up" style="--d:200">
+        <Testimonials dark />
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= OC HÁLÓZAT (kép szerinti szöveg) ================= -->
+  <OcNetwork />
+
+  <!-- ================= KÖZÖSSÉGI MÉDIA ================= -->
+  <section class="section">
+    <div class="container grid-2 wide-right">
+      <div class="img-frame social-img" data-reveal="mask-left" data-tilt>
+        <Image src={socialImg} alt="Okostelefon közösségimédia-alkalmazásokkal" widths={[480, 800, 1100]} sizes="(min-width: 900px) 40vw, 92vw" />
+      </div>
+      <div>
+        <span class="eyebrow" data-reveal="left">Digitális jelenlét</span>
+        <h2 class="split-words">Ott vagyok, <em class="accent">ahol a vevők keresnek.</em></h2>
+        <p data-reveal="up" style="--d:200">
+          A vevők ma már nem csak hirdetési portálokon böngésznek: görgetnek, kommentelnek, megosztanak. Ezért minden közösségi
+          csatornán jelen vagyok, és az ingatlanokat ott is megmozgatom célzott kampányokkal, igényes tartalommal és gyors
+          válaszokkal.
+        </p>
+        <p data-reveal="up" style="--d:300">
+          Így az Ön otthona nem csak egy hirdetés lesz a sok közül, hanem egy történet, amelyet a megfelelő vevők meglátnak.
+        </p>
+        <div class="chips" data-stagger>
+          <span class="chip"><Icon name="facebook" /> Facebook</span>
+          <span class="chip"><Icon name="instagram" /> Instagram</span>
+          <span class="chip"><Icon name="tiktok" /> TikTok</span>
+          <span class="chip"><Icon name="youtube" /> YouTube</span>
+          <span class="chip"><Icon name="building" /> Ingatlanportálok</span>
+          <span class="chip"><Icon name="users" /> OC hálózat</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding: calc(var(--header-h) + 2.5rem) 0 5rem;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 80% 20%, rgb(246 228 234 / 0.9), transparent 55%),
+      linear-gradient(170deg, var(--ivory) 0%, var(--cream) 100%);
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .hero-watermark {
+    position: absolute;
+    right: -2vw;
+    bottom: -6vw;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(10rem, 24vw, 26rem);
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(198 161 91 / 0.28);
+    animation: watermark 22s var(--ease-in-out) infinite alternate;
+  }
+  @keyframes watermark {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-6vw);
+    }
+  }
+
+  .hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: clamp(3rem, 2rem + 4vw, 5rem);
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 1.6rem + 3.7vw, 4.7rem);
+    line-height: 1.06;
+    margin-bottom: 1.5rem;
+  }
+  .hero .lead {
+    margin-bottom: 2.25rem;
+  }
+
+  /* Tényszámok a hero szövegoszlopában (nem a fotón) */
+  .hero-facts {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    gap: 0 clamp(1.25rem, 0.5rem + 2.5vw, 2.75rem);
+    margin: 2.75rem 0 0;
+  }
+  .hero-facts > div + div {
+    padding-left: clamp(1.25rem, 0.5rem + 2.5vw, 2.75rem);
+  }
+  .hero-facts dt {
+    font-family: var(--font-serif);
+    font-size: clamp(1.9rem, 1.35rem + 1.75vw, 2.8rem);
+    font-weight: 600;
+    font-variant-numeric: lining-nums;
+    line-height: 1;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .hero-facts dt small {
+    font-size: 0.55em;
+    font-weight: 500;
+    color: var(--rose-600);
+    font-style: italic;
+  }
+  .hero-facts dd {
+    margin: 0.45rem 0 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+  .hero-award {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 1.5rem 0 0;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.08rem;
+    color: var(--ink);
+  }
+  .hero-award :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--gold-600);
+  }
+  @media (max-width: 520px) {
+    .hero-facts {
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem 0;
+    }
+    .hero-facts > div:nth-child(3) {
+      grid-column: 1 / -1;
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+
+  /* Letisztult portré: nincs rárakott elem, csak finom függöny-animáció és lassú zoom */
+  .hero-portrait {
+    margin: 0;
+    width: min(100%, 470px);
+    justify-self: center;
+  }
+  @media (min-width: 900px) {
+    .hero-portrait {
+      justify-self: end;
+    }
+  }
+  .portrait-frame {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--sand);
+    box-shadow: 0 40px 80px -40px rgb(31 19 39 / 0.55);
+  }
+  .portrait-frame :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 68% 30%;
+  }
+  .hero-portrait:hover .portrait-frame :global(img) {
+    transform: scale(1.04);
+    transition: transform 1.6s var(--ease-out);
+  }
+  .hero-portrait figcaption {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .pc-name {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    color: var(--ink);
+  }
+  .pc-role {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.98rem;
+    color: var(--rose-600);
+    text-align: right;
+  }
+
+  /* ---------- MARQUEE ---------- */
+  .marquee-band {
+    background: var(--plum-900);
+    color: #fff;
+    padding: 1.3rem 0;
+    transform: rotate(-1.2deg) scale(1.02);
+    margin-block: -1rem;
+    position: relative;
+    z-index: 2;
+    box-shadow: var(--shadow);
+  }
+  .mq-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 3rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.2rem, 1rem + 1vw, 1.7rem);
+    font-style: italic;
+  }
+  .mq-item :global(svg) {
+    width: 1.2rem;
+    height: 1.2rem;
+    color: var(--gold-400);
+  }
+
+  /* ---------- COLLAGE ---------- */
+  .collage {
+    position: relative;
+    padding: 0 22% 14% 0;
+  }
+  .c-main {
+    aspect-ratio: 4 / 4.6;
+    transition: transform 0.4s var(--ease-out);
+  }
+  .c-small {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 50%;
+    aspect-ratio: 1;
+    border: 8px solid var(--ivory);
+  }
+  /* Forgó pecsét az Eredmények szekció fölött */
+  .seal {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 1.75rem;
+    display: grid;
+    place-items: center;
+  }
+  .seal-ring {
+    position: absolute;
+    inset: 0;
+    animation: seal-spin 24s linear infinite;
+  }
+  .seal-ring text {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 10.5px;
+    fill: var(--gold-400);
+  }
+  .seal :global(.seal-mono) {
+    position: relative;
+    filter: drop-shadow(0 10px 24px rgb(0 0 0 / 0.35));
+  }
+  @keyframes seal-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* ---------- SERVICES ---------- */
+  .services-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+  @media (min-width: 680px) {
+    .services-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1040px) {
+    .services-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .service-card h3 {
+    font-size: 1.35rem;
+  }
+  .service-card p {
+    color: var(--muted);
+    margin: 0;
+    font-size: 0.98rem;
+  }
+  .s-num {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.75rem;
+    font-family: var(--font-serif);
+    font-size: 2.6rem;
+    font-style: italic;
+    color: rgb(198 161 91 / 0.25);
+    transition:
+      color 0.5s,
+      transform 0.6s var(--ease-out);
+  }
+  .service-card:hover .s-num {
+    color: var(--gold-500);
+    transform: translateY(-4px);
+  }
+  .center-cta {
+    display: flex;
+    justify-content: center;
+    margin-top: 3rem;
+  }
+
+  /* ---------- MARINA ---------- */
+  .marina {
+    position: relative;
+    min-height: 92vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .marina-img {
+    position: absolute;
+    inset: 0;
+  }
+  .marina-img :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .marina-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(21 13 26 / 0.88) 0%, rgb(21 13 26 / 0.55) 50%, rgb(21 13 26 / 0.1) 100%);
+  }
+  .marina-inner {
+    position: relative;
+    z-index: 1;
+    padding-block: 5rem;
+  }
+  .marina-card {
+    max-width: 620px;
+    color: rgb(255 255 255 / 0.85);
+  }
+  .marina-card h2 {
+    color: #fff;
+  }
+  .marina-card .btn-row {
+    margin: 2rem 0 1.5rem;
+  }
+  .marina-card .img-credit {
+    color: rgb(255 255 255 / 0.5);
+  }
+
+  /* ---------- STEPS ---------- */
+  .steps {
+    position: relative;
+    z-index: 1;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 900px) {
+    .steps {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .step {
+    position: relative;
+    text-align: center;
+    padding: 0 0.5rem;
+  }
+  .step-num {
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    background: #fff;
+    border: 1.5px solid var(--gold-500);
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    color: var(--rose-600);
+    box-shadow: 0 0 0 8px var(--ivory);
+    transition:
+      background 0.5s,
+      color 0.5s,
+      transform 0.6s var(--ease-out);
+  }
+  .step:hover .step-num {
+    background: var(--grad-rose);
+    color: #fff;
+    transform: scale(1.1) rotate(-8deg);
+  }
+  .step h3 {
+    font-size: 1.3rem;
+  }
+  .step p {
+    color: var(--muted);
+    font-size: 0.96rem;
+  }
+  @media (min-width: 900px) {
+    /* Arany összekötő vonal, amely görgetéskor balról jobbra kirajzolódik */
+    .steps::before {
+      content: '';
+      position: absolute;
+      left: 12.5%;
+      right: 12.5%;
+      top: 2.25rem;
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--gold-500), var(--rose-500), var(--gold-500));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 1.8s var(--ease-out) 0.3s;
+      z-index: -1;
+    }
+    .steps.is-visible::before {
+      transform: scaleX(1);
+    }
+  }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .t-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+  .t-head .section-head {
+    margin-bottom: 0;
+  }
+  .rating-big {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: rgb(255 255 255 / 0.7);
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+  .rating-big strong {
+    font-family: var(--font-serif);
+    font-size: clamp(3.5rem, 2.5rem + 3vw, 5rem);
+    line-height: 1;
+    font-weight: 600;
+    background: var(--grad-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* ---------- SOCIAL ---------- */
+  .social-img {
+    aspect-ratio: 4 / 3.4;
+    transition: transform 0.4s var(--ease-out);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1.75rem;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 999px;
+    background: #fff;
+    border: 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+    transition:
+      transform 0.5s var(--ease-out),
+      background 0.4s,
+      color 0.4s;
+  }
+  .chip :global(svg) {
+    width: 1.05rem;
+    height: 1.05rem;
+    color: var(--rose-600);
+    transition: color 0.4s;
+  }
+  .chip:hover {
+    transform: translateY(-4px);
+    background: var(--plum-900);
+    color: #fff;
+  }
+  .chip:hover :global(svg) {
+    color: var(--gold-400);
+  }
+</style>

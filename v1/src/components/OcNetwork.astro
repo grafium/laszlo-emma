@@ -1,0 +1,113 @@
+---
+import { Image } from 'astro:assets';
+import officeImg from '../assets/images/oc-iroda-marina-part.jpg';
+---
+
+<section class="section oc-network">
+  <div class="container oc-grid">
+    <div class="oc-panel on-dark" data-reveal="left">
+      <span class="eyebrow">Otthon Centrum hálózat</span>
+      <h2 class="split-words">Egy országos hálózat <em class="accent">ereje dolgozik</em> Önért</h2>
+      <div class="ornament draw-line"></div>
+      <p>
+        Szakmai munkámat az Otthon Centrum hálózatában végzem, Magyarország piacvezető ingatlanközvetítő franchise hálózatában. Az
+        Otthon Centrum több, mint 20 éve van jelen a hazai piacon közel 200 irodával. Az Otthon Centrum rendszere lehetővé teszi,
+        hogy együttműködjek több száz kollégával, így minden vevőhöz több csatornán keresztül eljutunk.
+      </p>
+
+      <h3>Aki velem megállapodik, egy egész rendszer erejét kapja</h3>
+      <p>
+        Amikor Ön engem bíz meg, valójában egy teljes szakértői hálózatot aktivál: nemcsak az Otthon Centrum hálózatán belül,
+        hanem akár azon kívül is. A cég együttműködési programja lehetővé teszi, hogy az Ön lakását partnercégek több száz
+        közvetítője is ajánlja a saját ügyfeleinek.
+      </p>
+
+      <p class="oc-label">Mit jelent ez az Ön számára?</p>
+      <p>
+        A közösen meghatározott feltételek változatlanok maradnak, beleértve a díjazást és minden egyéb kondíciót, még akkor
+        is, ha más közvetítő hoz vevőt.
+      </p>
+    </div>
+
+    <div class="oc-photo" data-reveal="right" style="--d:200">
+      <div class="img-frame parallax-img">
+        <Image
+          src={officeImg}
+          alt="Az Otthon Centrum Marina parti irodája Budapesten, az Úszódaru utcában"
+          widths={[480, 800, 1200, 1600]}
+          sizes="(min-width: 960px) 50vw, 92vw"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .oc-network {
+    background: var(--cream);
+  }
+  .oc-grid {
+    display: grid;
+    gap: clamp(2rem, 1rem + 3vw, 3.5rem);
+    align-items: stretch;
+  }
+  @media (min-width: 960px) {
+    .oc-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .oc-panel {
+    position: relative;
+    background: linear-gradient(165deg, var(--plum-800), var(--plum-950));
+    color: rgb(255 255 255 / 0.8);
+    border-radius: var(--radius-lg);
+    padding: clamp(2rem, 1.4rem + 2.5vw, 3.5rem);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+  .oc-panel::before {
+    content: '';
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    right: -160px;
+    top: -160px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(189 90 128 / 0.35), transparent 70%);
+    pointer-events: none;
+  }
+  .oc-panel h2 {
+    color: #fff;
+    font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.7rem);
+  }
+  .oc-panel h3 {
+    color: #fff;
+    margin-top: 2rem;
+  }
+  .oc-panel p {
+    font-size: 1.04rem;
+    line-height: 1.75;
+  }
+  .oc-label {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.25rem !important;
+    color: var(--gold-400);
+    margin: 1.75rem 0 0.4rem;
+  }
+
+  .oc-photo {
+    position: relative;
+    min-height: 420px;
+  }
+  .oc-photo .img-frame {
+    height: 100%;
+    min-height: 420px;
+  }
+  .oc-photo :global(img) {
+    position: absolute;
+    inset: 0;
+    object-position: 65% center;
+  }
+</style>

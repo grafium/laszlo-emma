@@ -1,0 +1,453 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import StatsBand from '../components/StatsBand.astro';
+import { site, testimonials } from '../data/site';
+
+import celebrateImg from '../assets/images/pezsgo.jpg';
+
+const [featured, ...rest] = testimonials;
+
+const refAreas = [
+  { name: 'Marina Part', sub: 'Vizafogó, XIII. kerület' },
+  { name: 'Újlipótváros', sub: 'XIII. kerület' },
+  { name: 'Angyalföld', sub: 'XIII. kerület' },
+  { name: 'Erzsébetváros', sub: 'VII. kerület' },
+];
+
+const praise = [
+  { word: 'Profi', icon: 'award' },
+  { word: 'Precíz', icon: 'target' },
+  { word: 'Gyors', icon: 'zap' },
+  { word: 'Segítőkész', icon: 'heart' },
+  { word: 'Megbízható', icon: 'shield' },
+  { word: 'Rugalmas', icon: 'sparkles' },
+];
+---
+
+<BaseLayout
+  title="Referenciák"
+  description="Valós ügyfélvélemények László Emmáról: 9,3/10 átlagos értékelés az Otthon Centrumnál. Profi, precíz, gyors és megbízható ingatlanértékesítés Budapesten."
+>
+  <PageHero
+    eyebrow="Referenciák"
+    title={'Elégedett ügyfelek, <em class="accent">sikeres új kezdetek</em>'}
+    lead="A legjobb bizonyíték mindig az ügyfeleim véleménye. Az alábbi értékelések az Otthon Centrum hivatalos oldalán, valós ügyfelektől érkeztek."
+    image={celebrateImg}
+    imageAlt="Pezsgő töltése poharakba ünneplés közben"
+    badge={{ value: `${site.rating}/10`, label: 'átlagos ügyfélértékelés' }}
+  />
+
+  <!-- Dicséret szófelhő -->
+  <section class="section-sm">
+    <div class="container">
+      <p class="praise-intro" data-reveal="up">Ügyfeleim leggyakrabban így jellemzik a munkámat:</p>
+      <div class="praise" data-stagger>
+        {
+          praise.map((p) => (
+            <span class="praise-word">
+              <Icon name={p.icon} /> {p.word}
+            </span>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Kiemelt vélemény -->
+  <section class="section bg-blush">
+    <div class="container">
+      <figure class="featured-quote" data-reveal="up">
+        <span class="fq-mark" aria-hidden="true">“</span>
+        <div class="fq-stars" aria-label={`${featured.score} / 10 pont`}>
+          {Array.from({ length: 5 }).map(() => <Icon name="star" />)}
+          <b>{featured.score}/10</b>
+        </div>
+        <blockquote>„{featured.text}”</blockquote>
+        <figcaption>
+          <strong>{featured.name}</strong>
+          <span>{featured.context} · Otthon Centrum értékelés</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Összes vélemény -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-reveal="left">Vélemények</span>
+        <h2 class="split-words">Amit az ügyfeleim <em class="accent">mondanak</em></h2>
+      </div>
+      <div class="masonry">
+        {
+          rest.map((t, i) => (
+            <figure class="m-card" data-reveal="up" style={`--d:${(i % 3) * 120}`}>
+              <div class="m-top">
+                <span class="m-stars" aria-hidden="true">
+                  {Array.from({ length: 5 }).map((_, s) => (
+                    <Icon name="star" class={s < Math.round(t.score / 2) ? 'on' : ''} />
+                  ))}
+                </span>
+                <b>{t.score}/10</b>
+              </div>
+              <blockquote>„{t.text}”</blockquote>
+              <figcaption>
+                <strong>{t.name}</strong> · {t.context}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <p class="source" data-reveal="up">
+        Forrás: <a href={site.ocProfile} target="_blank" rel="noopener">László Emma profilja az Otthon Centrum oldalán</a>. A nevek
+        adatvédelmi okból rövidítve szerepelnek.
+      </p>
+    </div>
+  </section>
+
+  <!-- Számok -->
+  <section class="section bg-dark">
+    <div class="glow rose" style="width:500px;height:500px;bottom:-200px;right:-100px;opacity:.28"></div>
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow center" data-reveal="up">Eredmények</span>
+        <h2 class="split-words">Hat év <em class="accent">számokban</em></h2>
+      </div>
+      <StatsBand />
+    </div>
+  </section>
+
+  <!-- Referencia-területek -->
+  <section class="section">
+    <div class="container grid-2">
+      <div>
+        <span class="eyebrow" data-reveal="left">Referencia-területek</span>
+        <h2 class="split-words">Ahol már <em class="accent">otthon vagyok</em></h2>
+        <p class="lead" data-reveal="up" style="--d:200">
+          Munkám központja a XIII. kerület és a Marina Part, de az Otthon Centrum hálózatának köszönhetően Budapest más
+          kerületeiben is képviselem ügyfeleimet. Aktuális kínálatomat az Otthon Centrum oldalán tekintheti meg.
+        </p>
+        <div class="btn-row" data-reveal="up" style="--d:300">
+          <a href={site.ocProfile} target="_blank" rel="noopener" class="btn">Aktuális kínálatom <Icon name="arrow" class="arrow" /></a>
+        </div>
+      </div>
+      <ul class="ref-areas" data-stagger>
+        {
+          refAreas.map((a) => (
+            <li>
+              <span class="ra-icon">
+                <Icon name="pin" />
+              </span>
+              <span>
+                <strong>{a.name}</strong>
+                <small>{a.sub}</small>
+              </span>
+              <Icon name="arrow" class="ra-arrow" />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Értékelés kérése -->
+  <section class="section-sm bg-cream">
+    <div class="container review-cta" data-reveal="zoom">
+      <span class="rc-icon"><Icon name="message" /></span>
+      <div>
+        <h3>Dolgoztunk már együtt?</h3>
+        <p>Nagyon hálás vagyok minden visszajelzésért. Ossza meg tapasztalatát az Otthon Centrum oldalán!</p>
+      </div>
+      <a href={site.ocProfile} target="_blank" rel="noopener" class="btn btn-ghost">Értékelést írok <Icon name="arrow" class="arrow" /></a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .praise-intro {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  .praise {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 1rem;
+  }
+  .praise-word {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1.4rem;
+    border-radius: 999px;
+    border: 1px solid rgb(198 161 91 / 0.45);
+    font-family: var(--font-serif);
+    font-size: clamp(1.15rem, 1rem + 0.8vw, 1.6rem);
+    font-style: italic;
+    color: var(--ink);
+    transition:
+      transform 0.5s var(--ease-out),
+      background 0.4s,
+      color 0.4s;
+  }
+  .praise-word :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
+    color: var(--rose-600);
+  }
+  .praise-word:hover {
+    transform: translateY(-5px) rotate(-2deg);
+    background: var(--plum-900);
+    color: #fff;
+  }
+  .praise-word:hover :global(svg) {
+    color: var(--gold-400);
+  }
+
+  .featured-quote {
+    position: relative;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+    background: #fff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+    overflow: hidden;
+  }
+  .fq-mark {
+    position: absolute;
+    top: -2.5rem;
+    left: 1.5rem;
+    font-family: var(--font-serif);
+    font-size: 14rem;
+    line-height: 1;
+    color: var(--rose-100);
+    pointer-events: none;
+  }
+  .fq-stars {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin-bottom: 1.5rem;
+  }
+  .fq-stars :global(svg) {
+    width: 20px;
+    height: 20px;
+    color: var(--gold-500);
+    fill: currentColor;
+    stroke: none;
+  }
+  .fq-stars b {
+    margin-left: 0.6rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .featured-quote blockquote {
+    position: relative;
+    margin: 0 0 2rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.2rem, 1rem + 0.9vw, 1.65rem);
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .featured-quote figcaption {
+    display: grid;
+    gap: 0.2rem;
+  }
+  .featured-quote figcaption strong {
+    color: var(--rose-600);
+    font-size: 1.05rem;
+  }
+  .featured-quote figcaption span {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .masonry {
+    columns: 1;
+    column-gap: 1.5rem;
+  }
+  @media (min-width: 700px) {
+    .masonry {
+      columns: 2;
+    }
+  }
+  @media (min-width: 1080px) {
+    .masonry {
+      columns: 3;
+    }
+  }
+  .m-card {
+    break-inside: avoid;
+    margin: 0 0 1.5rem;
+    padding: 1.9rem;
+    border-radius: var(--radius-lg);
+    background: #fff;
+    border: 1px solid transparent;
+    box-shadow: var(--shadow-sm);
+    transition:
+      box-shadow 0.5s,
+      border-color 0.5s,
+      translate 0.5s var(--ease-out);
+  }
+  .m-card:hover {
+    translate: 0 -6px;
+    box-shadow: var(--shadow);
+    border-color: rgb(198 161 91 / 0.45);
+  }
+  .m-card:nth-child(3n + 2) {
+    background: var(--plum-900);
+  }
+  .m-card:nth-child(3n + 2) blockquote,
+  .m-card:nth-child(3n + 2) figcaption strong {
+    color: #fff;
+  }
+  .m-card:nth-child(3n + 2) figcaption,
+  .m-card:nth-child(3n + 2) .m-top b {
+    color: rgb(255 255 255 / 0.6);
+  }
+  .m-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+  .m-top b {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .m-stars {
+    display: flex;
+    gap: 2px;
+  }
+  .m-stars :global(svg) {
+    width: 15px;
+    height: 15px;
+    color: var(--sand);
+    fill: currentColor;
+    stroke: none;
+  }
+  .m-stars :global(svg.on) {
+    color: var(--gold-500);
+  }
+  .m-card blockquote {
+    margin: 0 0 1.25rem;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .m-card figcaption {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .m-card figcaption strong {
+    color: var(--ink);
+  }
+  .source {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 1rem;
+  }
+  .source a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .ref-areas {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.9rem;
+  }
+  .ref-areas li {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    padding: 1.25rem 1.5rem;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    transition:
+      transform 0.5s var(--ease-out),
+      box-shadow 0.5s;
+  }
+  .ref-areas li:hover {
+    transform: translateX(10px);
+    box-shadow: var(--shadow);
+  }
+  .ref-areas li > span:nth-child(2) {
+    flex: 1;
+    display: grid;
+  }
+  .ref-areas strong {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: var(--ink);
+  }
+  .ref-areas small {
+    color: var(--muted);
+  }
+  .ra-icon {
+    display: grid;
+    place-items: center;
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 50%;
+    background: var(--grad-rose);
+    color: #fff;
+  }
+  .ra-icon :global(svg) {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+  .ref-areas :global(.ra-arrow) {
+    width: 1.2rem;
+    height: 1.2rem;
+    color: var(--gold-500);
+    transition: transform 0.4s var(--ease-out);
+  }
+  .ref-areas li:hover :global(.ra-arrow) {
+    transform: translateX(5px);
+  }
+
+  .review-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem 2rem;
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    border: 1.5px dashed rgb(198 161 91 / 0.6);
+  }
+  .review-cta > div {
+    flex: 1 1 300px;
+  }
+  .review-cta h3 {
+    margin-bottom: 0.3rem;
+  }
+  .review-cta p {
+    margin: 0;
+    color: var(--muted);
+  }
+  .rc-icon {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: var(--grad-gold);
+    color: var(--plum-950);
+  }
+  .rc-icon :global(svg) {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+</style>

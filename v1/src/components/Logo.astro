@@ -1,0 +1,57 @@
+---
+import Monogram from './Monogram.astro';
+
+interface Props {
+  light?: boolean;
+}
+const { light = false } = Astro.props;
+---
+
+<span class:list={['logo', { light }]}>
+  <span class="mark" aria-hidden="true">
+    <Monogram size={48} />
+  </span>
+  <span class="words">
+    <span class="name">László Emma</span>
+    <span class="sub">otthonszakértő, Budapest</span>
+  </span>
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--ink);
+  }
+  .mark {
+    display: block;
+    transition: transform 0.9s var(--ease-out);
+  }
+  .logo:hover .mark {
+    transform: rotate(-12deg) scale(1.06);
+  }
+  .words {
+    display: grid;
+    line-height: 1.05;
+  }
+  .name {
+    font-family: var(--font-serif);
+    font-size: 1.42rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .sub {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.92rem;
+    color: var(--rose-600);
+    margin-top: 0.15rem;
+  }
+  .light {
+    color: #fff;
+  }
+  .light .sub {
+    color: var(--gold-400);
+  }
+</style>

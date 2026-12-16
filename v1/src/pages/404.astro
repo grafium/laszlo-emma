@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout title="Az oldal nem található" description="A keresett oldal nem található.">
+  <section class="nf">
+    <div class="glow rose" style="width:520px;height:520px;top:-120px;right:-160px;opacity:.3"></div>
+    <div class="container-narrow nf-inner">
+      <span class="nf-num" data-reveal="zoom">404</span>
+      <h1 class="split-words">Ez az ajtó <em class="accent">zárva van</em></h1>
+      <p class="lead" data-reveal="up" style="--d:300">
+        A keresett oldal nem található, de az otthonához vezető út továbbra is nyitva áll.
+      </p>
+      <div class="btn-row" data-reveal="up" style="--d:450">
+        <a href="/" class="btn">Vissza a kezdőlapra <Icon name="arrow" class="arrow" /></a>
+        <a href={site.phoneHref} class="btn btn-ghost"><Icon name="phone" /> {site.phone}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    position: relative;
+    overflow: hidden;
+    min-height: 90vh;
+    display: grid;
+    place-items: center;
+    padding: calc(var(--header-h) + 3rem) 0 4rem;
+    background: linear-gradient(170deg, var(--ivory), var(--rose-100));
+    text-align: center;
+  }
+  .nf-inner {
+    position: relative;
+  }
+  .nf-num {
+    display: block;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(6rem, 4rem + 10vw, 12rem);
+    line-height: 1;
+    background: var(--grad-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .nf .lead {
+    margin-inline: auto;
+  }
+  .nf .btn-row {
+    justify-content: center;
+    margin-top: 2rem;
+  }
+</style>

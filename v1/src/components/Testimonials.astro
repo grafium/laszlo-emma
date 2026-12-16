@@ -1,0 +1,303 @@
+---
+import { site, testimonials } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  dark?: boolean;
+  limit?: number;
+}
+const { dark = false, limit } = Astro.props;
+const items = limit ? testimonials.slice(0, limit) : testimonials;
+---
+
+<div class:list={['t-carousel', { dark }]} data-carousel>
+  <div class="t-track" data-track tabindex="0" aria-label="Ügyfélvélemények">
+    {
+      items.map((t) => (
+        <figure class="t-card">
+          <div class="t-top">
+            <span class="t-quote">
+              <Icon name="quote" />
+            </span>
+            <span class="t-score">
+              <span class="stars" aria-hidden="true">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Icon name="star" class={i < Math.round(t.score / 2) ? 'on' : ''} />
+                ))}
+              </span>
+              <b>{t.score}/10</b>
+            </span>
+          </div>
+          <blockquote class:list={{ long: t.text.length > 180 }}>„{t.text}”</blockquote>
+          <figcaption>
+            <span class="avatar">{t.name.replace(/[^A-ZÁÉÍÓÖŐÚÜŰ]/g, '').slice(-1) || t.name[0]}</span>
+            <span>
+              <strong>{t.name}</strong>
+              <small>{t.context}</small>
+            </span>
+          </figcaption>
+        </figure>
+      ))
+    }
+  </div>
+  <div class="t-controls">
+    <button class="t-btn" data-prev aria-label="Előző vélemény">
+      <Icon name="arrow" />
+    </button>
+    <div class="t-progress"><span data-bar></span></div>
+    <button class="t-btn" data-next aria-label="Következő vélemény">
+      <Icon name="arrow" />
+    </button>
+  </div>
+  <p class="t-source">
+    Valós ügyfélértékelések László Emma
+    <a href={site.ocProfile} target="_blank" rel="noopener">Otthon Centrum profiljáról</a> · Átlagos értékelés: {site.rating} / 10
+  </p>
+</div>
+
+<style>
+  .t-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(86%, 420px);
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 1rem 0.25rem 2rem;
+    scrollbar-width: none;
+    outline: none;
+  }
+  .t-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .t-card {
+    scroll-snap-align: start;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid transparent;
+    transition:
+      transform 0.6s var(--ease-out),
+      box-shadow 0.6s var(--ease-out);
+  }
+  .t-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+  }
+  .t-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+  }
+  .t-quote {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: var(--grad-rose);
+    color: #fff;
+  }
+  .t-quote :global(svg) {
+    width: 1.2rem;
+    height: 1.2rem;
+    fill: currentColor;
+    stroke: none;
+  }
+  .t-score {
+    display: grid;
+    justify-items: end;
+    gap: 0.2rem;
+  }
+  .t-score b {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .stars {
+    display: flex;
+    gap: 2px;
+  }
+  .stars :global(svg) {
+    width: 15px;
+    height: 15px;
+    color: var(--sand);
+    fill: currentColor;
+    stroke: none;
+  }
+  .stars :global(svg.on) {
+    color: var(--gold-500);
+  }
+  .t-card blockquote {
+    margin: 0 0 1.5rem;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: var(--ink);
+    flex: 1;
+  }
+  .t-card blockquote.long {
+    font-size: 0.98rem;
+    line-height: 1.65;
+  }
+  @media (max-width: 700px) {
+    .t-track {
+      align-items: start;
+    }
+  }
+  .t-card figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding-top: 1.25rem;
+  }
+  .avatar {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: var(--gold-200);
+    color: var(--plum-900);
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+  }
+  figcaption strong {
+    display: block;
+    color: var(--ink);
+    font-size: 0.95rem;
+  }
+  figcaption small {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  .t-controls {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 0.5rem;
+  }
+  .t-btn {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    transition:
+      background 0.4s,
+      color 0.4s,
+      transform 0.4s var(--ease-out),
+      border-color 0.4s;
+  }
+  .t-btn :global(svg) {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+  .t-btn[data-prev] :global(svg) {
+    transform: rotate(180deg);
+  }
+  .t-btn:hover {
+    background: var(--rose-600);
+    border-color: var(--rose-600);
+    color: #fff;
+    transform: scale(1.08);
+  }
+  .t-progress {
+    flex: 1;
+    height: 2px;
+    background: rgb(35 26 41 / 0.12);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .t-progress span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--grad-gold);
+    transition: width 0.6s var(--ease-out);
+  }
+  .t-source {
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .t-source a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Sötét változat */
+  .dark .t-card {
+    background: rgb(255 255 255 / 0.05);
+    backdrop-filter: blur(8px);
+  }
+  .dark .t-card blockquote,
+  .dark figcaption strong {
+    color: #fff;
+  }
+  .dark .t-btn {
+    border-color: rgb(255 255 255 / 0.6);
+    color: #fff;
+  }
+  .dark .t-progress {
+    background: rgb(255 255 255 / 0.15);
+  }
+  .dark .t-source,
+  .dark figcaption small {
+    color: rgb(255 255 255 / 0.55);
+  }
+</style>
+
+<script>
+  function initCarousels() {
+    document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+      if (root.dataset.bound) return;
+      root.dataset.bound = '1';
+      const track = root.querySelector<HTMLElement>('[data-track]')!;
+      const bar = root.querySelector<HTMLElement>('[data-bar]')!;
+      const step = () => (track.firstElementChild as HTMLElement).offsetWidth + 24;
+
+      const update = () => {
+        const max = track.scrollWidth - track.clientWidth;
+        const visible = track.clientWidth / track.scrollWidth;
+        const p = max > 0 ? track.scrollLeft / max : 1;
+        bar.style.width = `${Math.max(visible, 0.08) * 100 + p * (1 - visible) * 100}%`;
+      };
+      const go = (dir: number) => {
+        const max = track.scrollWidth - track.clientWidth;
+        if (dir > 0 && track.scrollLeft >= max - 4) track.scrollTo({ left: 0 });
+        else track.scrollBy({ left: dir * step() });
+      };
+
+      root.querySelector('[data-prev]')?.addEventListener('click', () => go(-1));
+      root.querySelector('[data-next]')?.addEventListener('click', () => go(1));
+      track.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+
+      // Automatikus lapozás, megáll ha az egér felette van
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let paused = false;
+      root.addEventListener('pointerenter', () => (paused = true));
+      root.addEventListener('pointerleave', () => (paused = false));
+      root.addEventListener('focusin', () => (paused = true));
+      root.addEventListener('focusout', () => (paused = false));
+      const timer = setInterval(() => {
+        if (!document.body.contains(root)) return clearInterval(timer);
+        if (!paused && !document.hidden) go(1);
+      }, 5200);
+    });
+  }
+  document.addEventListener('astro:page-load', initCarousels);
+</script>

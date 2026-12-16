@@ -1,0 +1,282 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import QuoteBand from '../components/QuoteBand.astro';
+import { site, credits } from '../data/site';
+
+import sunsetImg from '../assets/images/budapest-parlament-naplemente.jpg';
+import marinaImg from '../assets/images/vizafogo-duna.jpg';
+import panoramaImg from '../assets/images/budapest-duna-panorama.jpg';
+
+const chapters = [
+  {
+    icon: 'sparkles',
+    tag: 'Kezdetek',
+    title: 'Az első lépések',
+    text: 'Már pályám elején az ingatlanok világa vonzott. Fiatalon kezdtem, és hamar megtanultam, hogy ebben a szakmában a bizalom a legértékesebb valuta: azt nem lehet megvenni, csak kiérdemelni, minden egyes nap.',
+  },
+  {
+    icon: 'layers',
+    tag: 'Tapasztalat',
+    title: 'A szakma több oldalról',
+    text: 'Az ingatlanszakma különböző pozícióiban dolgoztam, más cégeknél értékesítési vezetőként is. Ezek az évek megtanítottak csapatot vezetni, folyamatokat átlátni és a számok mögé nézni. Ma minden ügyfelem ezt a tudást kapja.',
+  },
+  {
+    icon: 'compass',
+    tag: 'Felismerés',
+    title: 'Hazatérés az értékesítéshez',
+    text: 'Vezetőként is megálltam a helyem, mégis rájöttem: ott vagyok igazán elememben, ahol közvetlenül az ügyfelekkel dolgozhatok. Az ingatlanértékesítésben érzem magam a legotthonosabban, itt teljesedik ki legjobban a tudásom és a személyiségem.',
+  },
+  {
+    icon: 'building',
+    tag: 'Otthon Centrum',
+    title: 'A Marina parti iroda',
+    text: 'Az Otthon Centrum Marina parti irodájában megtaláltam azt a szakmai közeget, ahol egy országos hálózat erejével, mégis személyes figyelemmel dolgozhatok. A hálózat rendszere minden ügyfelem számára több csatornát nyit a vevők felé.',
+  },
+  {
+    icon: 'home',
+    tag: 'Otthon',
+    title: 'Ott élek, ahol dolgozom',
+    text: 'A Marina Part a szakterületemből az otthonommá vált. A közösség tagjaként első kézből ismerem a környék előnyeit, hangulatát és az itt élők igényeit. Ezt a helyismeretet egyetlen hirdetés sem pótolja.',
+  },
+  {
+    icon: 'award',
+    tag: 'Mérföldkövek',
+    title: '2 milliárd forint felett',
+    text: 'Hat év alatt több mint 2 milliárd forint értékben értékesítettem ingatlanokat, és elnyertem az Otthon Centrum Milliomosok díját. Ügyfeleim átlagosan 9,3/10 pontra értékelik a munkámat, ez a legnagyobb elismerés számomra.',
+  },
+];
+---
+
+<BaseLayout
+  title="Történetem"
+  description="László Emma története: fiatalon az ingatlanszakmában, értékesítési vezetői tapasztalat, majd hazatérés az ingatlanértékesítéshez az Otthon Centrum Marina parti irodájában."
+>
+  <PageHero
+    eyebrow="Történetem"
+    title={'Az út, amely <em class="accent">hazavezetett</em> az ingatlanokhoz'}
+    lead="Minden szakmai döntésem egy irányba mutatott: oda, ahol emberekkel, otthonokkal és új kezdetekkel dolgozhatok. Ez a történetem, röviden és őszintén."
+    image={sunsetImg}
+    imageAlt="A budapesti Parlament naplementében, a Dunán hajó halad"
+    badge={{ value: '6 év', label: 'az ingatlanszakmában' }}
+  />
+
+  <!-- Bevezető -->
+  <section class="section-sm">
+    <div class="container-narrow intro" data-reveal="up">
+      <p class="dropcap">
+        Gyakran kérdezik tőlem, hogyan lehet valaki ilyen fiatalon ennyire otthon az ingatlanpiacon. A válaszom egyszerű: korán
+        megtaláltam azt, amit igazán szeretek csinálni, és minden energiámat ebbe fektettem. Nem kerülőutakon jutottam ide:
+        mindig ezen a területen dolgoztam, csak különböző szerepekben. Mindegyik hozzátett valamit ahhoz a szakemberhez, aki ma
+        vagyok.
+      </p>
+    </div>
+  </section>
+
+  <!-- Idővonal -->
+  <section class="section timeline-section">
+    <div class="container">
+      <ol class="timeline">
+        {
+          chapters.map((c, i) => (
+            <li class:list={['tl-item', i % 2 === 0 ? 'left' : 'right']}>
+              <span class="tl-dot" data-reveal="zoom">
+                <Icon name={c.icon} />
+              </span>
+              <article class="tl-card card" data-reveal={i % 2 === 0 ? 'left' : 'right'}>
+                <span class="tl-tag">
+                  <span class="tl-num">0{i + 1}</span> {c.tag}
+                </span>
+                <h3>{c.title}</h3>
+                <p>{c.text}</p>
+              </article>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <QuoteBand
+    quote="Az ingatlanértékesítésben érzem magam a legotthonosabban. Minden nap azon dolgozom, hogy valaki egy lépéssel közelebb kerüljön az álmaihoz."
+    image={panoramaImg}
+    imageAlt="Budapest panorámája a Parlamenttel és a Dunával"
+  />
+
+  <!-- Ma -->
+  <section class="section">
+    <div class="container grid-2">
+      <div class="img-frame today-img parallax-img" data-reveal="mask" data-tilt>
+        <Image src={marinaImg} alt="A Marina Part lakóépületei a Duna túlpartjáról nézve" widths={[480, 800, 1200]} sizes="(min-width: 900px) 45vw, 92vw" />
+      </div>
+      <div>
+        <span class="eyebrow" data-reveal="left">Ma</span>
+        <h2 class="split-words">Ahol a történetem <em class="accent">és az Öné</em> találkozik</h2>
+        <p data-reveal="up" style="--d:200">
+          Ma az Otthon Centrum Marina parti irodájának otthonszakértőjeként dolgozom, a XIII. kerület és a Marina Part használt és
+          újszerű ingatlanaira fókuszálva. Ügyfeleim a precizitásomat és a szoros, folyamatos kapcsolattartást értékelik a
+          leginkább, én pedig minden nap azon vagyok, hogy ezt a bizalmat újra kiérdemeljem.
+        </p>
+        <p data-reveal="up" style="--d:300">
+          Ha Ön is új fejezetet nyitna, beszéljünk. Az első konzultáció díjmentes.
+        </p>
+        <div class="btn-row" data-reveal="up" style="--d:400">
+          <a href={site.phoneHref} class="btn"><Icon name="phone" /> {site.phone}</a>
+          <a href="/szolgaltatasok" class="btn btn-ghost">Szolgáltatásaim <Icon name="arrow" class="arrow" /></a>
+        </div>
+        <p class="img-credit" data-reveal="up" style="--d:500">
+          Fotó: <a href={credits.vizafogo.url} target="_blank" rel="noopener">{credits.vizafogo.author}</a>, {credits.vizafogo.license}
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .intro p {
+    font-family: var(--font-serif);
+    font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.6rem);
+    line-height: 1.6;
+    color: var(--ink);
+    text-align: center;
+    margin: 0;
+  }
+
+  /* ---------- Idővonal ---------- */
+  .timeline-section {
+    background: linear-gradient(180deg, var(--ivory), var(--cream));
+    padding-top: 2rem;
+  }
+  .timeline {
+    position: relative;
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    max-width: 1080px;
+    display: grid;
+    gap: 2.5rem;
+  }
+  /* középvonal */
+  .timeline::before,
+  .timeline::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 28px;
+    width: 2px;
+    border-radius: 2px;
+  }
+  .timeline::before {
+    background: transparent;
+  }
+  .timeline::after {
+    background: linear-gradient(180deg, var(--gold-500), var(--rose-600));
+    transform-origin: top;
+    transform: scaleY(1);
+  }
+  @supports (animation-timeline: view()) {
+    .timeline::after {
+      animation: tl-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 70%;
+    }
+    @keyframes tl-grow {
+      from {
+        transform: scaleY(0);
+      }
+      to {
+        transform: scaleY(1);
+      }
+    }
+  }
+
+  .tl-item {
+    position: relative;
+    padding-left: 80px;
+  }
+  .tl-dot {
+    position: absolute;
+    left: 0;
+    top: 1.5rem;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1.5px solid var(--gold-500);
+    color: var(--rose-600);
+    box-shadow: 0 0 0 8px var(--ivory);
+  }
+  .tl-dot :global(svg) {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .tl-item:hover .tl-dot {
+    background: var(--grad-rose);
+    color: #fff;
+    border-color: transparent;
+  }
+  .tl-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--gold-600);
+    margin-bottom: 0.75rem;
+  }
+  .tl-num {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.3rem;
+    letter-spacing: 0;
+    color: var(--rose-600);
+  }
+  .tl-card p {
+    color: var(--muted);
+    margin: 0;
+  }
+
+  @media (min-width: 900px) {
+    .timeline::before,
+    .timeline::after {
+      left: 50%;
+      margin-left: -1px;
+    }
+    .tl-item {
+      width: 50%;
+      padding-left: 0;
+    }
+    .tl-item.left {
+      padding-right: 70px;
+    }
+    .tl-item.right {
+      margin-left: 50%;
+      padding-left: 70px;
+    }
+    .tl-item:not(:first-child) {
+      margin-top: -5rem;
+    }
+    .tl-item.left .tl-dot {
+      left: auto;
+      right: -29px;
+    }
+    .tl-item.right .tl-dot {
+      left: -29px;
+    }
+    .tl-item.left .tl-card {
+      text-align: right;
+    }
+  }
+
+  .today-img {
+    aspect-ratio: 4 / 3.6;
+    transition: transform 0.4s var(--ease-out);
+  }
+</style>
