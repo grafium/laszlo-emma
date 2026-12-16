@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   // The site's public address. Links for search engines and for sharing are built from it:
   // change it here when the site moves to its own domain.
-  site: 'https://chic-maamoul-68a7c5.netlify.app',
+  site: 'https://v2.laszloemma.hu',
   integrations: [sitemap()],
   // Response: start fetching the next page the moment a link is hovered or focused.
   prefetch: {

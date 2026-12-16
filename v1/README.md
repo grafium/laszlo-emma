@@ -57,3 +57,13 @@ A `dist/` mappa tartalma bármely statikus tárhelyre feltölthető (Netlify, Ve
 - Egyéb fotók: [Unsplash](https://unsplash.com) (Unsplash License)
 
 > Az Otthon Centrum képeinek és nevének használatát érdemes egyeztetni az irodával / a franchise szabályzatával.
+
+## Cloudflare Workers (v1.laszloemma.hu)
+
+Az oldal statikus Cloudflare Workerként fut (`wrangler.jsonc`, Worker neve: `laszloemma-v1`, csak a `dist/` fájlokat szolgálja ki).
+
+- **Kézi telepítés:** `npx wrangler login`, majd `npm run deploy` (build + `wrangler deploy`).
+- **Automatikus (Workers Builds):** Cloudflare Dashboard → Workers & Pages → Create → Import a repository → `grafium/laszlo-emma`,
+  Root directory: `v1`, Build command: `npm run build`, Deploy command: `npx wrangler deploy`. Ezután minden pushra újra települ.
+- A `v1.laszloemma.hu` Custom Domainként van beállítva: a DNS-rekordot és a tanúsítványt a Cloudflare hozza létre,
+  ha a `laszloemma.hu` zóna ugyanabban a Cloudflare fiókban van.

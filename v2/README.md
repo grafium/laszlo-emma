@@ -29,13 +29,13 @@ npm run preview  # a build megtekintése
 
 ## Webcím, keresők, megosztás
 
-Az oldal címe az `astro.config.mjs` `site` sorában van (most: `https://chic-maamoul-68a7c5.netlify.app`).
+Az oldal címe az `astro.config.mjs` `site` sorában van (most: `https://v2.laszloemma.hu`).
 Ha saját domain lesz, ezt az egy sort kell átírni, és újra buildelni: ebből készül a `sitemap-index.xml`, a
 `robots.txt`, az oldalak kanonikus címe és a megosztási kép teljes címe.
 
 - `public/og-image.jpg` – a kép, ami Facebookon, Messengerben megosztott linknél megjelenik (1200×630).
   A kép alatti rövid szöveg oldalanként a `share` attribútum (a `description` a Google-nek szól, az maradhat hosszabb).
-- `public/_headers` – Netlify: a `/_astro/` fájlok egy évig a böngészőben maradhatnak.
+- `public/_headers` – Cloudflare Workers (és Netlify): a `/_astro/` fájlok egy évig a böngészőben maradhatnak.
 - A Kezdőlap a Google-nek szóló cégadatokat is tartalmazza (név, telefon, iroda címe, nyitvatartás).
 
 ## Fotók cseréje
@@ -114,3 +114,13 @@ Az oldalon a jel a fejlécben és a láblécben szerepel (`src/components/LogoMa
 - `src/scripts/spring.ts` – kis, megszakítható rugó (csillapítás + válaszidő), lendület-vetítés, gumiszalag-hatás
 - `src/scripts/menu.ts` – mobil menü nyitása, zárása
 - `src/scripts/carousel.ts` – lendülettel dobható vélemény-karusszel
+
+## Cloudflare Workers (v2.laszloemma.hu)
+
+Az oldal statikus Cloudflare Workerként fut (`wrangler.jsonc`, Worker neve: `laszloemma-v2`, csak a `dist/` fájlokat szolgálja ki).
+
+- **Kézi telepítés:** `npx wrangler login`, majd `npm run deploy` (build + `wrangler deploy`).
+- **Automatikus (Workers Builds):** Cloudflare Dashboard → Workers & Pages → Create → Import a repository → `grafium/laszlo-emma`,
+  Root directory: `v2`, Build command: `npm run build`, Deploy command: `npx wrangler deploy`. Ezután minden pushra újra települ.
+- A `v2.laszloemma.hu` Custom Domainként van beállítva: a DNS-rekordot és a tanúsítványt a Cloudflare hozza létre,
+  ha a `laszloemma.hu` zóna ugyanabban a Cloudflare fiókban van.

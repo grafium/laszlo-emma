@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Cloudflare Worker that serves the static Astro build (dist/). No Worker script: assets only.
+  "name": "laszloemma-v1",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  // v1.laszloemma.hu as a Custom Domain: Cloudflare creates the DNS record and the certificate.
+  // The laszloemma.hu zone must be in the same Cloudflare account.
+  "routes": [{ "pattern": "v1.laszloemma.hu", "custom_domain": true }],
+  "workers_dev": true,
+  "observability": { "enabled": true }
+}
